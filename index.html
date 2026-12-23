@@ -115,6 +115,18 @@
       .girl-panel[hidden] { display: none; }
       .girl-intro { text-align: center; color: var(--ink-soft); font-weight: 800; margin: 0 auto 14px; max-width: 48ch; line-height: 1.45; }
 
+      /* ---------- Weekly stars ---------- */
+      .weekly-stars {
+        display: flex; align-items: center; gap: 13px;
+        background: #fff7d6; border: 3px solid var(--sun-dark); border-radius: 20px;
+        padding: 11px 16px; margin-bottom: 12px; box-shadow: var(--shadow-sm);
+      }
+      @media (prefers-color-scheme: dark) { .weekly-stars { background: #3a3418; } }
+      .weekly-stars svg { width: 36px; height: 36px; flex: none; }
+      .weekly-main { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.28rem; line-height: 1.15; }
+      .weekly-main b { font-size: 1.45rem; }
+      .weekly-today { font-weight: 800; font-size: .88rem; color: var(--ink-soft); margin-top: 2px; line-height: 1.3; }
+
       /* ---------- Game picker ---------- */
       .picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
       .pick {
@@ -137,6 +149,7 @@
       .pick[data-game="wordpop"] { --pick-color: #ff922b; }
       .pick[data-game="buildword"] { --pick-color: #4dabf7; }
       .pick[data-game="sentence"] { --pick-color: #e64980; }
+      .pick[data-game="mathquest"] { --pick-color: #e8590c; }
       @media (max-width: 420px) {
         .pick { font-size: .78rem; min-height: 68px; }
         .pick svg { width: 26px; height: 26px; }
@@ -484,6 +497,75 @@
       .choice-btn.wrong { opacity: .38; }
       @media (prefers-color-scheme: dark) { .choice-btn.right { background: #1e4630; color: #fff; } }
 
+      /* ---------- Math Quest (Kathryn) ---------- */
+      .btn.orange { background: #e8590c; box-shadow: 0 4px 0 #c44a05, var(--shadow-sm); }
+      .btn.orange:active { box-shadow: 0 1px 0 #c44a05; }
+      .math-stage { text-align: center; margin-top: 10px; }
+      .math-mode-seg { flex-wrap: wrap; justify-content: center; }
+      .math-mode-seg button { padding: 8px 13px; font-size: .9rem; }
+      @media (max-width: 420px) { .math-mode-seg button { padding: 8px 10px; font-size: .84rem; } }
+      .math-question {
+        font-family: "Fredoka", sans-serif; font-weight: 700;
+        font-size: clamp(2.5rem, 11vw, 3.5rem); line-height: 1.15; margin: 14px 0 4px;
+        letter-spacing: .01em;
+      }
+      .math-question.small-q { font-size: clamp(1.7rem, 7.5vw, 2.3rem); }
+      .math-hint { color: var(--ink-soft); font-weight: 800; font-size: .98rem; margin: 4px auto 0; max-width: 46ch; line-height: 1.45; min-height: 1.4em; }
+      .math-hint b { color: var(--ink); }
+      .math-answer-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+      .math-answer-label { font-weight: 900; color: var(--ink-soft); font-size: .95rem; }
+      .math-answer-box {
+        min-width: 104px; height: 64px; padding: 0 14px;
+        border-radius: 16px; border: 3px dashed var(--line); background: var(--card-soft);
+        display: grid; place-items: center;
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 2rem; line-height: 1; color: var(--ink);
+      }
+      .math-answer-box.filled { border-style: solid; border-color: #e8590c; background: var(--card); }
+      .math-answer-box.correct { border-color: var(--green); background: #c8f4dc; color: #14532d; }
+      @media (prefers-color-scheme: dark) { .math-answer-box.correct { background: #1e4630; color: #fff; } }
+      .math-unit { font-weight: 900; color: var(--ink-soft); font-size: .92rem; }
+      .math-pad { display: grid; grid-template-columns: repeat(3, 78px); gap: 9px; justify-content: center; margin-top: 16px; }
+      @media (max-width: 380px) { .math-pad { grid-template-columns: repeat(3, 68px); } }
+      .math-key {
+        height: 58px; border: 2px solid var(--line); border-radius: 16px; cursor: pointer;
+        background: var(--card-soft); color: var(--ink);
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.55rem; line-height: 1;
+        box-shadow: var(--shadow-sm); padding: 0;
+      }
+      .math-key:active { transform: scale(.93); }
+      .math-key.action { font-size: 1rem; background: var(--card); font-family: "Nunito", sans-serif; font-weight: 900; }
+      .math-pad-wrap[hidden], .math-choice-wrap[hidden] { display: none; }
+      .math-choice-wrap .choice-btn { font-size: 1.15rem; min-height: 60px; padding: 8px 18px; font-family: "Nunito", sans-serif; font-weight: 900; }
+      /* Area visual */
+      .area-host { margin-top: 10px; }
+      .area-host[hidden] { display: none; }
+      .area-wrap { max-width: 360px; margin: 0 auto; }
+      .area-top { display: flex; margin-left: 40px; }
+      .area-top-seg {
+        text-align: center; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.05rem;
+        padding: 3px 2px 5px; border-bottom: 3px solid var(--ink-soft); color: var(--ink);
+        overflow: hidden; white-space: nowrap;
+      }
+      .area-top-seg.split-a { border-bottom-color: #e79b00; }
+      .area-top-seg.split-b { border-bottom-color: #4dabf7; }
+      .area-mid { display: flex; align-items: stretch; margin-top: 6px; }
+      .area-side {
+        width: 34px; flex: none; display: grid; place-items: center; margin-right: 6px;
+        border-right: 3px solid var(--ink-soft);
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--ink);
+      }
+      .area-side span { transform: rotate(-90deg); white-space: nowrap; }
+      .area-grid { display: grid; gap: 2px; flex: 1; }
+      .area-cell { aspect-ratio: 1; border-radius: 3px; background: #d3f4f0; border: 1px solid rgba(38,48,105,.14); min-height: 0; }
+      .area-cell.part-a { background: #ffe9b3; }
+      .area-cell.part-b { background: #c5ecff; }
+      @media (prefers-color-scheme: dark) {
+        .area-cell { background: #1d4a44; }
+        .area-cell.part-a { background: #5c4712; }
+        .area-cell.part-b { background: #1d3f5c; }
+      }
+      .area-caption { text-align: center; font-weight: 900; color: var(--ink-soft); font-size: .9rem; margin: 8px 0 0; }
+
       /* ---------- Confetti & footer ---------- */
       #confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
       .confetto {
@@ -511,9 +593,9 @@
           <p>Tap your name, then pick a game</p>
         </div>
         <div class="hello-right">
-          <span class="stars-chip" title="Stars won by both girls">
+          <span class="stars-chip" title="Stars won by both girls this week">
             <svg viewBox="0 0 24 24" fill="#ffb703" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
-            <span id="starCount">0</span>&nbsp;stars
+            <span id="starCount">0</span>&nbsp;stars this week
           </span>
           <button class="icon-btn" id="soundBtn" aria-label="Turn sound off" aria-pressed="true">
             <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 6a9 9 0 0 1 0 12"/></svg>
@@ -526,22 +608,36 @@
         <button class="girl-tab" role="tab" data-girl="kathryn" aria-selected="true">
           <span class="gname">Kathryn</span>
           <span class="gsub">3rd grade · big challenges</span>
-          <span class="gstars"><svg viewBox="0 0 24 24" fill="#ffb703" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span class="gstar-n" data-stars-for="kathryn">0</span> stars</span>
+          <span class="gstars"><svg viewBox="0 0 24 24" fill="#ffb703" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Stars this week:&nbsp;<span class="gstar-n" data-stars-for="kathryn">0</span></span>
         </button>
         <button class="girl-tab" role="tab" data-girl="sarah" aria-selected="false">
           <span class="gname">Sarah</span>
           <span class="gsub">Kindergarten · tricky puzzles</span>
-          <span class="gstars"><svg viewBox="0 0 24 24" fill="#ffb703" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span class="gstar-n" data-stars-for="sarah">0</span> stars</span>
+          <span class="gstars"><svg viewBox="0 0 24 24" fill="#ffb703" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Stars this week:&nbsp;<span class="gstar-n" data-stars-for="sarah">0</span></span>
         </button>
       </div>
 
       <section class="girl-panel" id="girl-kathryn" role="tabpanel" aria-label="Kathryn's puzzles">
-        <p class="girl-intro">Kathryn's puzzles are the full-size versions: the complete 15-hole peg board, a 4 × 4 slider, a taller tower, a 16-card memory game, a full 9 × 9 Sudoku, and a 10 × 10 word search with diagonal and backwards words.</p>
+        <div class="weekly-stars" aria-label="Kathryn's stars this week">
+          <svg viewBox="0 0 24 24" fill="#ffb703" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" stroke="#e79b00" stroke-width="1"/></svg>
+          <div>
+            <div class="weekly-main">Stars this week: <b data-week-for="kathryn">0</b></div>
+            <div class="weekly-today"><span data-today-for="kathryn">0</span> earned today · starts fresh every Monday</div>
+          </div>
+        </div>
+        <p class="girl-intro">Kathryn's puzzles are the full-size versions: the complete 15-hole peg board, a 4 × 4 slider, a taller tower, a 16-card memory game, a full 9 × 9 Sudoku, and a 10 × 10 word search with diagonal and backwards words. Plus Math Quest, built from her class work: times facts, division, and area.</p>
         <nav class="picker" data-picker aria-label="Kathryn's games"></nav>
         <div data-games></div>
       </section>
 
       <section class="girl-panel" id="girl-sarah" role="tabpanel" aria-label="Sarah's puzzles" hidden>
+        <div class="weekly-stars" aria-label="Sarah's stars this week">
+          <svg viewBox="0 0 24 24" fill="#ffb703" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" stroke="#e79b00" stroke-width="1"/></svg>
+          <div>
+            <div class="weekly-main">Stars this week: <b data-week-for="sarah">0</b></div>
+            <div class="weekly-today"><span data-today-for="sarah">0</span> earned today · starts fresh every Monday</div>
+          </div>
+        </div>
         <p class="girl-intro">Sarah's puzzles are smaller boards with the same real thinking: a 10-hole peg triangle, a 3 × 3 slider, a 3-ring tower, a 12-card memory game, a 4 × 4 Sudoku, and a word search that reads across and down. Plus three reading games built from her class word list: Word Pop, Build a Word, and Read the Sentence.</p>
         <nav class="picker" data-picker aria-label="Sarah's games"></nav>
         <div data-games></div>
@@ -599,15 +695,97 @@
         if (soundOn) pop();
       });
 
-      /* ---------- Stars & confetti ---------- */
-      var stars = { kathryn: 0, sarah: 0 };
-      function awardStar(girl) {
-        stars[girl]++;
-        $$("[data-stars-for]").forEach(function (el) {
-          if (el.getAttribute("data-stars-for") === girl) el.textContent = stars[girl];
-        });
-        $("#starCount").textContent = stars.kathryn + stars.sarah;
+      /* ---------- Stars & confetti ----------
+         Weekly tally, per girl, persisted in localStorage.
+         Stored shape: { week: "YYYY-MM-DD" (the Monday of the week),
+         today: "YYYY-MM-DD", kathryn: { week: n, today: n },
+         sarah: { week: n, today: n } }. When the stored Monday differs
+         from the current week's Monday, both counts start again from 0.
+         When only the day has changed, the today counts reset and the
+         week counts carry on. */
+      var STAR_STORE_KEY = "puzzle-games-weekly-stars-v1";
+      function starDateKey(d) {
+        var m = String(d.getMonth() + 1); if (m.length < 2) m = "0" + m;
+        var day = String(d.getDate()); if (day.length < 2) day = "0" + day;
+        return d.getFullYear() + "-" + m + "-" + day;
       }
+      function starMondayKey(d) {
+        var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        var dow = x.getDay(); /* 0 = Sunday */
+        var diff = dow === 0 ? -6 : 1 - dow; /* back to Monday */
+        x.setDate(x.getDate() + diff);
+        return starDateKey(x);
+      }
+      function freshStarTally() {
+        var now = new Date();
+        return {
+          week: starMondayKey(now),
+          today: starDateKey(now),
+          kathryn: { week: 0, today: 0 },
+          sarah: { week: 0, today: 0 }
+        };
+      }
+      function saneCount(v) { var n = parseInt(v, 10); return (isFinite(n) && n > 0) ? n : 0; }
+      var weeklyStars = (function () {
+        var base = freshStarTally();
+        try {
+          var raw = window.localStorage.getItem(STAR_STORE_KEY);
+          if (!raw) return base;
+          var saved = JSON.parse(raw);
+          if (!saved || saved.week !== base.week) return base; /* new week: start from 0 */
+          base.kathryn.week = saneCount(saved.kathryn && saved.kathryn.week);
+          base.sarah.week = saneCount(saved.sarah && saved.sarah.week);
+          if (saved.today === base.today) {
+            base.kathryn.today = saneCount(saved.kathryn && saved.kathryn.today);
+            base.sarah.today = saneCount(saved.sarah && saved.sarah.today);
+          }
+          return base;
+        } catch (e) { return base; }
+      })();
+      function saveWeeklyStars() {
+        try { window.localStorage.setItem(STAR_STORE_KEY, JSON.stringify(weeklyStars)); } catch (e) { /* tally still works for this visit */ }
+      }
+      function ensureStarPeriod() {
+        var now = new Date();
+        var wk = starMondayKey(now), td = starDateKey(now);
+        if (weeklyStars.week !== wk) {
+          weeklyStars = freshStarTally();
+          saveWeeklyStars();
+          return;
+        }
+        if (weeklyStars.today !== td) {
+          weeklyStars.today = td;
+          weeklyStars.kathryn.today = 0;
+          weeklyStars.sarah.today = 0;
+          saveWeeklyStars();
+        }
+      }
+      function renderStars() {
+        $$("[data-stars-for]").forEach(function (el) {
+          var g = el.getAttribute("data-stars-for");
+          if (weeklyStars[g]) el.textContent = weeklyStars[g].week;
+        });
+        $$("[data-week-for]").forEach(function (el) {
+          var g = el.getAttribute("data-week-for");
+          if (weeklyStars[g]) el.textContent = weeklyStars[g].week;
+        });
+        $$("[data-today-for]").forEach(function (el) {
+          var g = el.getAttribute("data-today-for");
+          if (weeklyStars[g]) el.textContent = weeklyStars[g].today;
+        });
+        var totalEl = $("#starCount");
+        if (totalEl) totalEl.textContent = weeklyStars.kathryn.week + weeklyStars.sarah.week;
+      }
+      function awardStar(girl) {
+        if (!weeklyStars[girl]) return;
+        ensureStarPeriod();
+        weeklyStars[girl].week++;
+        weeklyStars[girl].today++;
+        saveWeeklyStars();
+        renderStars();
+      }
+      saveWeeklyStars();
+      renderStars();
       var CONFETTI_COLORS = ["#ff6b6b", "#ffb703", "#0db5a6", "#7c5cff", "#f15bb5", "#43c465", "#4dabf7"];
       function confetti() {
         if (reducedMotion) return;
@@ -647,7 +825,8 @@
         wordsearch: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="6" fill="#43c465"/><text x="11" y="17" font-size="10" font-weight="800" fill="#fff">A</text><text x="21" y="17" font-size="10" font-weight="800" fill="#fff">B</text><text x="11" y="29" font-size="10" font-weight="800" fill="#fff">C</text><text x="21" y="29" font-size="10" font-weight="800" fill="#ffe066">A</text><circle cx="32" cy="30" r="7" fill="none" stroke="#263069" stroke-width="3.5"/><line x1="37" y1="35" x2="44" y2="42" stroke="#263069" stroke-width="4" stroke-linecap="round"/></svg>',
         wordpop: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="5" width="40" height="27" rx="9" fill="#ff922b"/><path d="M15 32l-2.5 11L25 32z" fill="#ff922b"/><text x="24" y="24" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">the</text></svg>',
         buildword: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="15" width="19" height="19" rx="4" fill="#4dabf7"/><rect x="25" y="6" width="19" height="19" rx="4" fill="#ffb703"/><rect x="16" y="27" width="19" height="19" rx="4" fill="#43c465"/><text x="12.5" y="29.5" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">C</text><text x="34.5" y="20.5" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">A</text><text x="25.5" y="41.5" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">T</text></svg>',
-        sentence: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="6" width="38" height="36" rx="6" fill="#e64980"/><path d="M12 16h24M12 24h24M12 32h13" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>'
+        sentence: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="6" width="38" height="36" rx="6" fill="#e64980"/><path d="M12 16h24M12 24h24M12 32h13" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>',
+        mathquest: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="9" fill="#e8590c"/><text x="15" y="21" font-size="14" font-weight="800" text-anchor="middle" fill="#fff">×</text><text x="33" y="21" font-size="14" font-weight="800" text-anchor="middle" fill="#fff">÷</text><text x="15" y="39" font-size="13" font-weight="800" text-anchor="middle" fill="#ffe066">7</text><text x="33" y="39" font-size="13" font-weight="800" text-anchor="middle" fill="#fff">=</text></svg>'
       };
 
       function buildSection(girl, games) {
@@ -2121,6 +2300,423 @@
         return panel;
       }
 
+      /* ================================================================
+         MATH QUEST (Kathryn only) — built from Mrs. Osterhout's
+         3rd grade math: multiplication fact fluency (through 10 × 10,
+         11s and 12s as a stretch), Unit 5 division within 100 (fact
+         families, missing factors, the 0 and 1 rules), and Unit 4
+         area (side lengths, and splitting a rectangle to add the
+         parts — the Distributive Property). Each mode is a set of
+         10 questions with a big number pad or tappable choices.
+         ================================================================ */
+      function createMathQuestGame(girl) {
+        var panel = panelShell(
+          "#e8590c",
+          "3rd grade math · from class",
+          "Math Quest",
+          "Pick a quest and finish all <b>10 questions</b> to earn a star. <b>Times Sprint</b> is your fact practice, <b>Division Quest</b> uses fact families, and <b>Area Challenge</b> is all about rectangles. Type your answer on the big number pad, then tap <b>Check</b>."
+        );
+        panel.setAttribute("aria-label", "Math Quest game");
+        panel.insertAdjacentHTML("beforeend",
+          '<div class="stats">' +
+          '<span class="stat">Question: <b data-s="qnum">1</b> / 10</span>' +
+          '<span class="stat">Score: <b data-s="score">0</b></span>' +
+          '<span class="stat">Streak: <b data-s="streak">0</b></span>' +
+          '<span class="stat">Time: <b data-s="time">0:00</b></span></div>' +
+          '<div class="seg-row"><span class="seg-label">Quest:</span>' +
+          '<div class="seg math-mode-seg" role="group" aria-label="Math Quest mode">' +
+          '<button data-mode="times" aria-pressed="true">Times Sprint</button>' +
+          '<button data-mode="division" aria-pressed="false">Division Quest</button>' +
+          '<button data-mode="area" aria-pressed="false">Area Challenge</button></div></div>' +
+          '<div class="math-stage">' +
+          '<div class="area-host" data-s="area" hidden></div>' +
+          '<div class="math-question" data-s="question"></div>' +
+          '<p class="math-hint" data-s="hint"></p>' +
+          '<div class="math-pad-wrap" data-s="padwrap">' +
+          '<div class="math-answer-row"><span class="math-answer-label">Your answer:</span>' +
+          '<div class="math-answer-box" data-s="answerbox">?</div>' +
+          '<span class="math-unit" data-s="unit"></span></div>' +
+          '<div class="math-pad" data-s="pad"></div></div>' +
+          '<div class="math-choice-wrap" data-s="choicewrap" hidden><div class="choice-row" data-s="choices"></div></div>' +
+          '</div>' +
+          '<p class="message" role="status"></p>' +
+          '<div class="controls">' +
+          '<button class="btn orange" data-a="check">Check answer</button>' +
+          '<button class="btn ghost" data-a="new">New set</button></div>');
+
+        var qnumEl = $('[data-s="qnum"]', panel);
+        var scoreEl = $('[data-s="score"]', panel);
+        var streakEl = $('[data-s="streak"]', panel);
+        var timeEl = $('[data-s="time"]', panel);
+        var questionEl = $('[data-s="question"]', panel);
+        var hintEl = $('[data-s="hint"]', panel);
+        var areaEl = $('[data-s="area"]', panel);
+        var padWrap = $('[data-s="padwrap"]', panel);
+        var padEl = $('[data-s="pad"]', panel);
+        var choiceWrap = $('[data-s="choicewrap"]', panel);
+        var choicesEl = $('[data-s="choices"]', panel);
+        var answerBox = $('[data-s="answerbox"]', panel);
+        var unitEl = $('[data-s="unit"]', panel);
+        var checkBtn = $('[data-a="check"]', panel);
+        var msg = $(".message", panel);
+
+        var MODE_NAMES = { times: "Times Sprint", division: "Division Quest", area: "Area Challenge" };
+        var mode = "times", questions = [], qi = 0, score = 0, streak = 0, bestStreak = 0;
+        var input = "", lock = false, done = false, generation = 0;
+        var startedAt = null, timerId = null;
+
+        function randInt(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)); }
+        function shuffleLocal(arr) {
+          var a = arr.slice();
+          for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+          return a;
+        }
+        function fmtTime(sec) { return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2); }
+        function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+        function startTimer() {
+          stopTimer();
+          startedAt = Date.now();
+          timeEl.textContent = "0:00";
+          timerId = setInterval(function () {
+            timeEl.textContent = fmtTime(Math.floor((Date.now() - startedAt) / 1000));
+          }, 500);
+        }
+        function elapsedText() {
+          if (!startedAt) return "0:00";
+          return fmtTime(Math.floor((Date.now() - startedAt) / 1000));
+        }
+
+        /* ----- Question generators ----- */
+        function genTimes() {
+          var kinds = shuffleLocal(["std", "std", "std", "std", "std", "std", "std", "std", "stretch", "stretch"]);
+          var used = {}, out = [], guard = 0;
+          kinds.forEach(function (kind) {
+            var a, b, key, tries = 0;
+            do {
+              if (kind === "stretch") {
+                a = Math.random() < 0.5 ? 11 : 12;
+                b = randInt(3, 10);
+                if (Math.random() < 0.5) { var tmp = a; a = b; b = tmp; }
+              } else {
+                a = randInt(2, 10); b = randInt(2, 10);
+              }
+              key = a + "x" + b; tries++;
+            } while (used[key] && tries < 12 && guard++ < 200);
+            used[key] = true;
+            out.push({
+              prompt: a + " \u00D7 " + b + " = ?",
+              hint: kind === "stretch" ? "Stretch fact! This one uses the <b>11s or 12s</b>." : "",
+              wrongHint: "Think it out in parts: " + a + " \u00D7 " + b + " — try skip-counting by " + b + "s, or split it into two easier facts and add them.",
+              answer: a * b, isChoice: false, unit: "", area: null
+            });
+          });
+          return out;
+        }
+        function genDivision() {
+          var kinds = shuffleLocal(["std", "std", "std", "std", "std", "std", "missing", "missing", "special", "zero"]);
+          var out = [];
+          kinds.forEach(function (kind) {
+            if (kind === "std") {
+              var d = randInt(2, 10), q = randInt(2, 10), dvd = d * q;
+              out.push({
+                prompt: dvd + " \u00F7 " + d + " = ?",
+                hint: "Fact family: think <b>? \u00D7 " + d + " = " + dvd + "</b>.",
+                wrongHint: "Use the fact family: what number times " + d + " makes " + dvd + "?",
+                answer: q, isChoice: false, unit: "", area: null
+              });
+            } else if (kind === "missing") {
+              var f = randInt(2, 10), miss = randInt(2, 10), prod = f * miss;
+              out.push({
+                prompt: f + " \u00D7 ? = " + prod,
+                hint: "Missing factor! Flip it: think <b>" + prod + " \u00F7 " + f + " = ?</b>",
+                wrongHint: "Division is multiplication flipped over: " + prod + " \u00F7 " + f + " will tell you the missing factor.",
+                answer: miss, isChoice: false, unit: "", area: null
+              });
+            } else if (kind === "special") {
+              if (Math.random() < 0.5) {
+                var n = randInt(3, 12);
+                out.push({
+                  prompt: n + " \u00F7 1 = ?",
+                  hint: "Special rule: dividing by <b>1</b>.",
+                  wrongHint: "Any number divided by 1 is the number itself — all of it goes into 1 group.",
+                  answer: n, isChoice: false, unit: "", area: null
+                });
+              } else {
+                var b2 = randInt(2, 9);
+                out.push({
+                  prompt: "0 \u00F7 " + b2 + " = ?",
+                  hint: "Special rule: starting with <b>0</b>.",
+                  wrongHint: "If you have 0 things to share, every group gets 0. Zero divided by any number is 0.",
+                  answer: 0, isChoice: false, unit: "", area: null
+                });
+              }
+            } else { /* zero: dividing BY zero */
+              var n2 = randInt(4, 12);
+              out.push({
+                prompt: n2 + " \u00F7 0 = ?",
+                hint: "Special rule: can you share into <b>0 groups</b>?",
+                wrongHint: "",
+                answer: null, isChoice: true,
+                choices: ["Can't divide by 0", "0", String(n2), "1"],
+                choiceAnswer: "Can't divide by 0",
+                choiceExplain: "Right — you can't divide by 0! There are no groups to share into, so it can't be done.",
+                unit: "", area: null
+              });
+            }
+          });
+          return out;
+        }
+        function genArea() {
+          var kinds = shuffleLocal(["simple", "simple", "simple", "simple", "simple", "simple", "split", "split", "split", "split"]);
+          var out = [];
+          kinds.forEach(function (kind) {
+            if (kind === "simple") {
+              var w = randInt(3, 10), h = randInt(3, 8);
+              out.push({
+                prompt: "What is the area?",
+                hint: "Multiply the side lengths: <b>" + w + " \u00D7 " + h + "</b>.",
+                wrongHint: "Area means covering the whole rectangle. Multiply the sides: " + w + " \u00D7 " + h + ". Count the rows of " + w + " squares, " + h + " times.",
+                answer: w * h, isChoice: false, unit: "square units",
+                area: { w: w, h: h, splitA: 0, splitB: 0 }
+              });
+            } else {
+              var hh = randInt(3, 8), a = randInt(2, 6), b = randInt(2, 4);
+              if (a + b > 10) b = 10 - a;
+              var total = a + b;
+              out.push({
+                prompt: "What is the total area?",
+                hint: "This rectangle is <b>split in two</b>! Find each part, then add: <b>(" + a + " \u00D7 " + hh + ") + (" + b + " \u00D7 " + hh + ")</b>.",
+                wrongHint: "Do it in parts: " + a + " \u00D7 " + hh + " = " + (a * hh) + " and " + b + " \u00D7 " + hh + " = " + (b * hh) + ". Now add those two areas together!",
+                answer: total * hh, isChoice: false, unit: "square units",
+                area: { w: total, h: hh, splitA: a, splitB: b }
+              });
+            }
+          });
+          return out;
+        }
+
+        /* ----- Rendering ----- */
+        function renderStats() {
+          qnumEl.textContent = Math.min(qi + 1, 10);
+          scoreEl.textContent = score;
+          streakEl.textContent = streak;
+        }
+        function renderAnswerBox() {
+          answerBox.textContent = input === "" ? "?" : input;
+          answerBox.classList.toggle("filled", input !== "");
+          if (input === "") answerBox.classList.remove("correct");
+        }
+        function renderArea(q) {
+          areaEl.innerHTML = "";
+          if (!q.area) { areaEl.hidden = true; return; }
+          areaEl.hidden = false;
+          var ar = q.area, split = ar.splitA > 0;
+          var wrap = document.createElement("div");
+          wrap.className = "area-wrap";
+          var top = document.createElement("div");
+          top.className = "area-top";
+          if (split) {
+            var segA = document.createElement("div");
+            segA.className = "area-top-seg split-a";
+            segA.style.flexGrow = ar.splitA;
+            segA.style.flexBasis = "0";
+            segA.textContent = ar.splitA;
+            var segB = document.createElement("div");
+            segB.className = "area-top-seg split-b";
+            segB.style.flexGrow = ar.splitB;
+            segB.style.flexBasis = "0";
+            segB.textContent = ar.splitB;
+            top.appendChild(segA); top.appendChild(segB);
+          } else {
+            var seg = document.createElement("div");
+            seg.className = "area-top-seg";
+            seg.style.flexGrow = "1";
+            seg.textContent = ar.w;
+            top.appendChild(seg);
+          }
+          wrap.appendChild(top);
+          var mid = document.createElement("div");
+          mid.className = "area-mid";
+          var side = document.createElement("div");
+          side.className = "area-side";
+          var sideSpan = document.createElement("span");
+          sideSpan.textContent = ar.h;
+          side.appendChild(sideSpan);
+          mid.appendChild(side);
+          var grid = document.createElement("div");
+          grid.className = "area-grid";
+          grid.style.gridTemplateColumns = "repeat(" + ar.w + ", 1fr)";
+          for (var r = 0; r < ar.h; r++) {
+            for (var c = 0; c < ar.w; c++) {
+              var cell = document.createElement("div");
+              cell.className = "area-cell" + (split ? (c < ar.splitA ? " part-a" : " part-b") : "");
+              grid.appendChild(cell);
+            }
+          }
+          mid.appendChild(grid);
+          wrap.appendChild(mid);
+          var cap = document.createElement("p");
+          cap.className = "area-caption";
+          cap.textContent = split
+            ? "One rectangle, split into " + ar.splitA + " \u00D7 " + ar.h + " and " + ar.splitB + " \u00D7 " + ar.h + " — each square is 1 square unit"
+            : ar.w + " by " + ar.h + " — each square is 1 square unit";
+          wrap.appendChild(cap);
+          areaEl.appendChild(wrap);
+        }
+        function loadQuestion() {
+          var q = questions[qi];
+          input = ""; lock = false;
+          renderStats();
+          renderArea(q);
+          questionEl.textContent = q.prompt;
+          questionEl.classList.toggle("small-q", !!q.area);
+          hintEl.innerHTML = q.hint || "";
+          unitEl.textContent = q.unit || "";
+          padWrap.hidden = !!q.isChoice;
+          choiceWrap.hidden = !q.isChoice;
+          checkBtn.style.display = q.isChoice ? "none" : "";
+          answerBox.classList.remove("correct");
+          renderAnswerBox();
+          if (q.isChoice) {
+            choicesEl.innerHTML = "";
+            shuffleLocal(q.choices).forEach(function (ch) {
+              var b = document.createElement("button");
+              b.type = "button"; b.className = "choice-btn"; b.textContent = ch;
+              b.setAttribute("aria-label", "Answer choice: " + ch);
+              b.addEventListener("click", function () { tapChoice(b, ch); });
+              choicesEl.appendChild(b);
+            });
+          }
+        }
+
+        /* ----- Answer handling ----- */
+        function handleCorrect(explain) {
+          lock = true;
+          score++; streak++;
+          if (streak > bestStreak) bestStreak = streak;
+          renderStats();
+          answerBox.classList.add("correct");
+          tone(760, 0.14, 0.02);
+          var gen = generation;
+          if (explain) {
+            msg.classList.remove("win");
+            msg.textContent = explain;
+          } else if (streak >= 3) {
+            msg.classList.remove("win");
+            msg.textContent = "Yes! That's " + streak + " in a row — hot streak!";
+          } else {
+            msg.classList.remove("win");
+            msg.textContent = "Yes! That's right!";
+          }
+          setTimeout(function () {
+            if (gen !== generation || done) return;
+            qi++;
+            if (qi >= questions.length) { finishSet(); }
+            else { msg.textContent = ""; loadQuestion(); }
+          }, explain ? 1700 : 1050);
+        }
+        function handleWrong(custom) {
+          streak = 0;
+          renderStats();
+          nope();
+          msg.classList.remove("win");
+          msg.textContent = custom || "Not quite — try again! Use the hint and have another go.";
+        }
+        function tapChoice(btn, ch) {
+          if (lock || done || btn.classList.contains("wrong")) return;
+          var q = questions[qi];
+          if (ch !== q.choiceAnswer) {
+            btn.classList.add("wrong");
+            handleWrong(ch === "0" || ch === "1" || ch === String(parseInt(q.prompt, 10))
+              ? "That's a number, but dividing by 0 can't be done at all. There are no groups to share into!"
+              : "Not that one — try another choice!");
+            return;
+          }
+          btn.classList.add("right");
+          handleCorrect(q.choiceExplain || "Yes! That's right!");
+        }
+        function checkAnswer() {
+          if (lock || done) return;
+          var q = questions[qi];
+          if (!q || q.isChoice) return;
+          if (input === "") {
+            msg.classList.remove("win");
+            msg.textContent = "Type your answer on the number pad first!";
+            nope();
+            return;
+          }
+          if (parseInt(input, 10) === q.answer) {
+            handleCorrect("");
+          } else {
+            handleWrong(q.wrongHint ? "Not quite. " + q.wrongHint : "Not quite — try again!");
+            input = "";
+            renderAnswerBox();
+          }
+        }
+        function finishSet() {
+          done = true;
+          stopTimer();
+          renderStats();
+          msg.classList.add("win");
+          msg.textContent = "Quest complete! You finished " + MODE_NAMES[mode] + " in " + elapsedText() +
+            (bestStreak >= 3 ? ", with a best streak of " + bestStreak + "!" : "!") + " Math Quest star earned!";
+          celebrate(girl);
+        }
+        function startSet(newMode) {
+          mode = newMode || mode;
+          generation++;
+          questions = mode === "times" ? genTimes() : (mode === "division" ? genDivision() : genArea());
+          qi = 0; score = 0; streak = 0; bestStreak = 0;
+          input = ""; lock = false; done = false;
+          msg.classList.remove("win");
+          msg.textContent = mode === "times"
+            ? "New Times Sprint! How fast and sharp can you go? Watch your streak!"
+            : (mode === "division"
+              ? "New Division Quest! Use fact families — division is multiplication flipped over."
+              : "New Area Challenge! Multiply the sides, and watch for rectangles split in two.");
+          startTimer();
+          loadQuestion();
+        }
+
+        /* ----- Number pad ----- */
+        var PAD_KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "back", "0", "clear"];
+        PAD_KEYS.forEach(function (k) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "math-key" + ((k === "back" || k === "clear") ? " action" : "");
+          b.textContent = k === "back" ? "\u232B" : (k === "clear" ? "Clear" : k);
+          b.setAttribute("aria-label", k === "back" ? "Delete last number" : (k === "clear" ? "Clear answer" : "Number " + k));
+          b.addEventListener("click", function () {
+            if (lock || done) return;
+            var q = questions[qi];
+            if (!q || q.isChoice) return;
+            if (k === "back") { input = input.slice(0, -1); }
+            else if (k === "clear") { input = ""; }
+            else {
+              if (input.length >= 3) return;
+              if (input === "0") input = k; else input += k;
+            }
+            pop();
+            renderAnswerBox();
+          });
+          padEl.appendChild(b);
+        });
+
+        /* ----- Controls ----- */
+        $$("[data-mode]", panel).forEach(function (b) {
+          b.addEventListener("click", function () {
+            $$("[data-mode]", panel).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+            startSet(b.getAttribute("data-mode"));
+            pop();
+          });
+        });
+        checkBtn.addEventListener("click", checkAnswer);
+        $('[data-a="new"]', panel).addEventListener("click", function () { startSet(mode); pop(); });
+
+        startSet("times");
+        return panel;
+      }
+
       /* ---------- Build both girls' game sets ---------- */
       buildSection("kathryn", [
         { key: "pegs", label: "Peg Jump", panel: createPegGame("kathryn", 5) },
@@ -2128,7 +2724,8 @@
         { key: "hanoi", label: "Tower", panel: createHanoiGame("kathryn", [4, 5], 4) },
         { key: "memory", label: "Memory", panel: createMemoryGame("kathryn", 8) },
         { key: "sudoku", label: "Sudoku", panel: createSudokuGame("kathryn", 9, 34) },
-        { key: "wordsearch", label: "Word Search", panel: createWordSearchGame("kathryn", 10, 8, true) }
+        { key: "wordsearch", label: "Word Search", panel: createWordSearchGame("kathryn", 10, 8, true) },
+        { key: "mathquest", label: "Math Quest", panel: createMathQuestGame("kathryn") }
       ]);
       buildSection("sarah", [
         { key: "pegs", label: "Peg Jump", panel: createPegGame("sarah", 4) },
