@@ -116,7 +116,7 @@
       .girl-intro { text-align: center; color: var(--ink-soft); font-weight: 800; margin: 0 auto 14px; max-width: 48ch; line-height: 1.45; }
 
       /* ---------- Game picker ---------- */
-      .picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+      .picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
       .pick {
         border: 3px solid transparent; border-radius: 18px; cursor: pointer;
         background: var(--card); color: var(--ink); box-shadow: var(--shadow-sm);
@@ -132,6 +132,8 @@
       .pick[data-game="slider"] { --pick-color: var(--teal); }
       .pick[data-game="hanoi"] { --pick-color: var(--purple); }
       .pick[data-game="memory"] { --pick-color: var(--pink); }
+      .pick[data-game="sudoku"] { --pick-color: var(--sun-dark); }
+      .pick[data-game="wordsearch"] { --pick-color: var(--green); }
       @media (max-width: 420px) {
         .pick { font-size: .78rem; min-height: 68px; }
         .pick svg { width: 26px; height: 26px; }
@@ -327,6 +329,82 @@
         .mcard.matched .mface.front { background: #1e4630; }
       }
 
+      /* ---------- Sudoku ---------- */
+      .sudoku-board {
+        display: grid; gap: 0; margin: 16px auto 0;
+        background: var(--card); border: 4px solid var(--ink); border-radius: 12px; overflow: hidden;
+      }
+      .sudoku-board.size-4 { width: min(320px, 88vw); grid-template-columns: repeat(4, 1fr); }
+      .sudoku-board.size-9 { width: min(420px, 94vw); grid-template-columns: repeat(9, 1fr); }
+      .scell {
+        border: 1px solid var(--line); background: var(--card); color: var(--purple-dark);
+        aspect-ratio: 1; min-height: 0; padding: 0; cursor: pointer;
+        font-family: "Fredoka", sans-serif; font-weight: 700; display: grid; place-items: center; line-height: 1;
+      }
+      .size-4 .scell { font-size: clamp(1.6rem, 9vw, 2.2rem); }
+      .size-9 .scell { font-size: clamp(1rem, 5.2vw, 1.45rem); }
+      @media (prefers-color-scheme: dark) { .scell { color: #c9b8ff; } }
+      .scell.given { color: var(--ink); background: var(--card-soft); font-weight: 900; cursor: default; }
+      .scell.hinted { color: var(--teal-dark); background: #e6fbf7; }
+      @media (prefers-color-scheme: dark) { .scell.hinted { background: #173f3a; color: #4be3d2; } }
+      .scell.related { background: #fff7d6; }
+      @media (prefers-color-scheme: dark) { .scell.related { background: #35304d; } }
+      .scell.same-num { background: #ffe3f1; }
+      @media (prefers-color-scheme: dark) { .scell.same-num { background: #4a2a44; } }
+      .scell.selected { background: var(--sun) !important; color: #263069; box-shadow: inset 0 0 0 3px var(--sun-dark); }
+      .scell.wrong { color: #fff !important; background: var(--coral) !important; }
+      .scell.box-r { border-right: 3px solid var(--ink); }
+      .scell.box-b { border-bottom: 3px solid var(--ink); }
+      .num-pad { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin-top: 16px; }
+      .num-btn {
+        border: 2px solid var(--line); background: var(--card-soft); color: var(--ink); cursor: pointer;
+        border-radius: 14px; font-family: "Fredoka", sans-serif; font-weight: 700;
+        display: grid; place-items: center; box-shadow: var(--shadow-sm);
+      }
+      .num-btn:active { transform: scale(.93); }
+      .size-pad-4 .num-btn { width: 56px; height: 56px; font-size: 1.5rem; }
+      .size-pad-9 .num-btn { width: 44px; height: 48px; font-size: 1.2rem; }
+      @media (max-width: 420px) { .size-pad-9 .num-btn { width: 38px; height: 44px; } }
+      .num-btn.erase { width: auto; padding: 0 16px; font-size: .95rem; background: var(--card); }
+
+      /* ---------- Word Search ---------- */
+      .ws-board {
+        display: grid; gap: 4px; margin: 16px auto 0; padding: 8px;
+        background: var(--card-soft); border: 3px solid var(--line); border-radius: 18px;
+      }
+      .ws-board.cols-7 { width: min(380px, 94vw); grid-template-columns: repeat(7, 1fr); }
+      .ws-board.cols-10 { width: min(440px, 96vw); grid-template-columns: repeat(10, 1fr); gap: 3px; padding: 6px; }
+      .wcell {
+        border: 2px solid transparent; background: var(--card); color: var(--ink); cursor: pointer;
+        border-radius: 10px; aspect-ratio: 1; min-height: 0; padding: 0;
+        font-family: "Fredoka", sans-serif; font-weight: 700; display: grid; place-items: center; line-height: 1;
+        box-shadow: var(--shadow-sm);
+      }
+      .cols-7 .wcell { font-size: clamp(1.15rem, 6vw, 1.5rem); border-radius: 12px; }
+      .cols-10 .wcell { font-size: clamp(.82rem, 4.2vw, 1.1rem); border-radius: 8px; }
+      .wcell:active { transform: scale(.94); }
+      .wcell.start { background: var(--sun); border-color: var(--sun-dark); color: #263069; transform: scale(1.06); }
+      .wcell.ws-hint { background: var(--sun); border-color: var(--sun-dark); color: #263069; box-shadow: 0 0 0 3px rgba(255,183,3,.5); }
+      .wcell.found-0 { background: #ffd6d6; border-color: var(--coral); color: #7a1f1f; }
+      .wcell.found-1 { background: #ffe9b3; border-color: var(--sun-dark); color: #6b4e00; }
+      .wcell.found-2 { background: #c8f4dc; border-color: var(--green); color: #14532d; }
+      .wcell.found-3 { background: #c5ecff; border-color: #4dabf7; color: #123a5c; }
+      .wcell.found-4 { background: #e3d9ff; border-color: var(--purple); color: #35246e; }
+      .wcell.found-5 { background: #ffd6ec; border-color: var(--pink); color: #6e123f; }
+      .wcell.found-6 { background: #d3f4f0; border-color: var(--teal); color: #0b4f47; }
+      .wcell.found-7 { background: #ffe3c2; border-color: #ff922b; color: #6b3400; }
+      @media (prefers-color-scheme: dark) {
+        .wcell.found-0, .wcell.found-1, .wcell.found-2, .wcell.found-3,
+        .wcell.found-4, .wcell.found-5, .wcell.found-6, .wcell.found-7 { color: #fff; }
+      }
+      .ws-words { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 14px; }
+      .ws-word {
+        padding: 7px 13px; border-radius: 999px; border: 2px solid var(--line);
+        background: var(--card); font-weight: 900; font-size: .92rem; letter-spacing: .06em;
+      }
+      .ws-word.found { text-decoration: line-through; opacity: .55; background: var(--card-soft); }
+      .ws-help { text-align: center; color: var(--ink-soft); font-weight: 800; font-size: .88rem; margin: 10px auto 0; }
+
       /* ---------- Confetti & footer ---------- */
       #confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
       .confetto {
@@ -378,13 +456,13 @@
       </div>
 
       <section class="girl-panel" id="girl-kathryn" role="tabpanel" aria-label="Kathryn's puzzles">
-        <p class="girl-intro">Kathryn's puzzles are the full-size versions: the complete 15-hole peg board, a 4 × 4 slider with 15 tiles, a taller tower, and a 16-card memory game.</p>
+        <p class="girl-intro">Kathryn's puzzles are the full-size versions: the complete 15-hole peg board, a 4 × 4 slider, a taller tower, a 16-card memory game, a full 9 × 9 Sudoku, and a 10 × 10 word search with diagonal and backwards words.</p>
         <nav class="picker" data-picker aria-label="Kathryn's games"></nav>
         <div data-games></div>
       </section>
 
       <section class="girl-panel" id="girl-sarah" role="tabpanel" aria-label="Sarah's puzzles" hidden>
-        <p class="girl-intro">Sarah's puzzles are smaller boards with the same real thinking: a 10-hole peg triangle, a 3 × 3 slider, a 3-ring tower, and a 12-card memory game.</p>
+        <p class="girl-intro">Sarah's puzzles are smaller boards with the same real thinking: a 10-hole peg triangle, a 3 × 3 slider, a 3-ring tower, a 12-card memory game, a 4 × 4 Sudoku, and a word search that reads across and down.</p>
         <nav class="picker" data-picker aria-label="Sarah's games"></nav>
         <div data-games></div>
       </section>
@@ -473,7 +551,9 @@
         pegs: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 L44 40 L4 40 Z" fill="#c98a4b"/><circle cx="24" cy="16" r="4.6" fill="#ff6b6b"/><circle cx="18" cy="27" r="4.6" fill="#ffb703"/><circle cx="30" cy="27" r="4.6" fill="#0db5a6"/><circle cx="12" cy="37" r="4.6" fill="#7c5cff"/><circle cx="24" cy="37" r="4.6" fill="#f15bb5"/><circle cx="36" cy="37" r="4.6" fill="#4dabf7"/></svg>',
         slider: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="17" height="17" rx="4" fill="#0db5a6"/><rect x="26" y="5" width="17" height="17" rx="4" fill="#ffb703"/><rect x="5" y="26" width="17" height="17" rx="4" fill="#f15bb5"/><rect x="26" y="26" width="17" height="17" rx="4" fill="#dfe5f7"/></svg>',
         hanoi: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="22.5" y="4" width="3" height="34" rx="1.5" fill="#a96f35"/><rect x="12" y="29" width="24" height="7" rx="3.5" fill="#7c5cff"/><rect x="15.5" y="21" width="17" height="7" rx="3.5" fill="#ff6b6b"/><rect x="18.5" y="13" width="11" height="7" rx="3.5" fill="#ffb703"/><rect x="4" y="38" width="40" height="5" rx="2.5" fill="#a96f35"/></svg>',
-        memory: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="17" height="24" rx="4" fill="#7c5cff" transform="rotate(-8 13 19)"/><rect x="26" y="7" width="17" height="24" rx="4" fill="#f15bb5" transform="rotate(8 34 19)"/><path d="M34 14l1.3 2.7 3 .4-2.2 2.1.6 3-2.7-1.5-2.7 1.5.6-3-2.2-2.1 3-.4z" fill="#fff"/></svg>'
+        memory: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="17" height="24" rx="4" fill="#7c5cff" transform="rotate(-8 13 19)"/><rect x="26" y="7" width="17" height="24" rx="4" fill="#f15bb5" transform="rotate(8 34 19)"/><path d="M34 14l1.3 2.7 3 .4-2.2 2.1.6 3-2.7-1.5-2.7 1.5.6-3-2.2-2.1 3-.4z" fill="#fff"/></svg>',
+        sudoku: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="5" fill="#fff" stroke="#263069" stroke-width="2.5"/><path d="M17.7 5v38M30.3 5v38M5 17.7h38M5 30.3h38" stroke="#263069" stroke-width="2"/><path d="M5 11.3h38M5 24h38M5 36.7h38M11.3 5v38M24 5v38M36.7 5v38" stroke="#d7def5" stroke-width="1.2"/><text x="11" y="15.5" font-size="9" font-weight="700" text-anchor="middle" fill="#e79b00">3</text><text x="24" y="28" font-size="9" font-weight="700" text-anchor="middle" fill="#7c5cff">7</text><text x="37" y="40.5" font-size="9" font-weight="700" text-anchor="middle" fill="#0db5a6">9</text><text x="37" y="15.5" font-size="9" font-weight="700" text-anchor="middle" fill="#ff6b6b">1</text></svg>',
+        wordsearch: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="6" fill="#43c465"/><text x="11" y="17" font-size="10" font-weight="800" fill="#fff">A</text><text x="21" y="17" font-size="10" font-weight="800" fill="#fff">B</text><text x="11" y="29" font-size="10" font-weight="800" fill="#fff">C</text><text x="21" y="29" font-size="10" font-weight="800" fill="#ffe066">A</text><circle cx="32" cy="30" r="7" fill="none" stroke="#263069" stroke-width="3.5"/><line x1="37" y1="35" x2="44" y2="42" stroke="#263069" stroke-width="4" stroke-linecap="round"/></svg>'
       };
 
       function buildSection(girl, games) {
@@ -1046,18 +1126,443 @@
         return panel;
       }
 
+      /* ================================================================
+         SUDOKU — Kathryn: full 9 × 9. Sarah: 4 × 4 with 1–4.
+         Puzzles are generated fresh each time with a unique solution.
+         Tapping a wrong number gives a gentle "try another" instead of
+         leaving a wrong number on the board.
+         ================================================================ */
+      function createSudokuGame(girl, size, givens) {
+        var box = size === 4 ? 2 : 3;
+        var full = size === 9;
+        var panel = panelShell(
+          "#e79b00",
+          full ? "9 × 9 · numbers 1 to 9" : "4 × 4 · numbers 1 to 4",
+          "Sudoku",
+          full
+            ? "Fill every square! Each <b>row</b>, each <b>column</b>, and each <b>3 × 3 box</b> must have the numbers 1 to 9, with no number repeated. Tap a square, then tap a number."
+            : "Fill every square! Each <b>row</b>, each <b>column</b>, and each <b>little 2 × 2 box</b> must have the numbers 1, 2, 3 and 4. Tap a square, then tap a number."
+        );
+        panel.setAttribute("aria-label", "Sudoku game");
+        panel.insertAdjacentHTML("beforeend",
+          '<div class="stats">' +
+          '<span class="stat">Squares left: <b data-s="left"></b></span>' +
+          '<span class="stat">Oopsies: <b data-s="mistakes">0</b></span></div>' +
+          '<div class="sudoku-board size-' + size + '"></div>' +
+          '<div class="num-pad size-pad-' + size + '"></div>' +
+          '<p class="message" role="status"></p>' +
+          '<div class="controls">' +
+          '<button class="btn teal" data-a="new">New puzzle</button>' +
+          '<button class="btn ghost" data-a="hint">Hint: fill one square</button>' +
+          '<button class="btn ghost" data-a="check">Check my board</button></div>');
+
+        var boardEl = $(".sudoku-board", panel);
+        var padEl = $(".num-pad", panel);
+        var msg = $(".message", panel);
+        var leftEl = $('[data-s="left"]', panel);
+        var mistakesEl = $('[data-s="mistakes"]', panel);
+        var total = size * size;
+
+        function shuffled(arr) {
+          var a = arr.slice();
+          for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+          return a;
+        }
+        function candidates(grid, idx) {
+          var r = Math.floor(idx / size), c = idx % size, used = {}, out = [];
+          var i, v;
+          for (i = 0; i < size; i++) { used[grid[r * size + i]] = true; used[grid[i * size + c]] = true; }
+          var br = Math.floor(r / box) * box, bc = Math.floor(c / box) * box;
+          for (var dr = 0; dr < box; dr++) for (var dc = 0; dc < box; dc++) used[grid[(br + dr) * size + (bc + dc)]] = true;
+          for (v = 1; v <= size; v++) if (!used[v]) out.push(v);
+          return out;
+        }
+        function fillGrid(grid) {
+          var best = -1, bestCands = null;
+          for (var i = 0; i < total; i++) {
+            if (grid[i] !== 0) continue;
+            var cands = candidates(grid, i);
+            if (!cands.length) return false;
+            if (bestCands === null || cands.length < bestCands.length) { best = i; bestCands = cands; if (cands.length === 1) break; }
+          }
+          if (best === -1) return true;
+          var order = shuffled(bestCands);
+          for (var k = 0; k < order.length; k++) {
+            grid[best] = order[k];
+            if (fillGrid(grid)) return true;
+            grid[best] = 0;
+          }
+          return false;
+        }
+        function countSolutions(grid, limit) {
+          var count = 0;
+          function search() {
+            if (count >= limit) return;
+            var best = -1, bestCands = null;
+            for (var i = 0; i < total; i++) {
+              if (grid[i] !== 0) continue;
+              var cands = candidates(grid, i);
+              if (!cands.length) return;
+              if (bestCands === null || cands.length < bestCands.length) { best = i; bestCands = cands; if (cands.length === 1) break; }
+            }
+            if (best === -1) { count++; return; }
+            for (var k = 0; k < bestCands.length; k++) {
+              grid[best] = bestCands[k];
+              search();
+              grid[best] = 0;
+              if (count >= limit) return;
+            }
+          }
+          search();
+          return count;
+        }
+        function generate() {
+          var sol = []; for (var i = 0; i < total; i++) sol.push(0);
+          fillGrid(sol);
+          var puz = sol.slice();
+          var order = shuffled(puz.map(function (_, idx) { return idx; }));
+          var remaining = total;
+          for (var o = 0; o < order.length && remaining > givens; o++) {
+            var idx = order[o], backup = puz[idx];
+            puz[idx] = 0;
+            var test = puz.slice();
+            if (countSolutions(test, 2) !== 1) puz[idx] = backup; else remaining--;
+          }
+          return { solution: sol, puzzle: puz };
+        }
+
+        var solution, puzzle, userVals, givenFlags, hintedFlags, selected, mistakes, wrongIdx, wonGame;
+        var cellEls = [];
+
+        function leftCount() { var n = 0; userVals.forEach(function (v) { if (!v) n++; }); return n; }
+        function render() {
+          var selVal = selected >= 0 ? userVals[selected] : 0;
+          cellEls.forEach(function (el, idx) {
+            var r = Math.floor(idx / size), c = idx % size;
+            var cls = "scell";
+            if (givenFlags[idx]) cls += " given"; else if (hintedFlags[idx]) cls += " hinted";
+            if (c === size - 1 ? false : (c + 1) % box === 0) cls += " box-r";
+            if (r === size - 1 ? false : (r + 1) % box === 0) cls += " box-b";
+            if (selected >= 0) {
+              var sr = Math.floor(selected / size), sc = selected % size;
+              if (r === sr || c === sc || (Math.floor(r / box) === Math.floor(sr / box) && Math.floor(c / box) === Math.floor(sc / box))) cls += " related";
+            }
+            if (selVal && userVals[idx] === selVal) cls += " same-num";
+            if (idx === selected) cls += " selected";
+            if (idx === wrongIdx) cls += " wrong";
+            el.className = cls;
+            el.textContent = userVals[idx] ? userVals[idx] : "";
+            el.setAttribute("aria-label", "Row " + (r + 1) + " column " + (c + 1) + (userVals[idx] ? ", " + userVals[idx] : ", empty"));
+          });
+          leftEl.textContent = leftCount();
+          mistakesEl.textContent = mistakes;
+        }
+        function checkWin() {
+          for (var i = 0; i < total; i++) if (userVals[i] !== solution[i]) return false;
+          return true;
+        }
+        function place(num) {
+          if (wonGame || selected < 0) { if (selected < 0) { msg.classList.remove("win"); msg.textContent = "Tap an empty square first, then tap a number!"; } return; }
+          if (givenFlags[selected] || hintedFlags[selected]) { nope(); return; }
+          if (num === 0) {
+            if (userVals[selected]) { userVals[selected] = 0; pop(); render(); }
+            return;
+          }
+          if (userVals[selected] === num) return;
+          if (num !== solution[selected]) {
+            mistakes++;
+            wrongIdx = selected;
+            nope();
+            msg.classList.remove("win");
+            msg.textContent = "Hmm, " + num + " doesn't go there. Look at its row, column and box, then try another number!";
+            render();
+            var w = selected;
+            setTimeout(function () { if (wrongIdx === w) { wrongIdx = -1; render(); } }, 900);
+            return;
+          }
+          userVals[selected] = num;
+          wrongIdx = -1;
+          pop();
+          msg.classList.remove("win");
+          msg.textContent = "";
+          render();
+          if (checkWin()) {
+            wonGame = true;
+            msg.classList.add("win");
+            msg.textContent = mistakes === 0
+              ? "Sudoku solved with NO oopsies! Every row, column and box is perfect!"
+              : "Sudoku solved! You finished the whole puzzle. Amazing brain work!";
+            celebrate(girl);
+          }
+        }
+        function newPuzzle() {
+          var g = generate();
+          solution = g.solution; puzzle = g.puzzle;
+          userVals = puzzle.slice();
+          givenFlags = puzzle.map(function (v) { return v !== 0; });
+          hintedFlags = puzzle.map(function () { return false; });
+          selected = -1; mistakes = 0; wrongIdx = -1; wonGame = false;
+          boardEl.innerHTML = ""; cellEls = [];
+          for (var i = 0; i < total; i++) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.addEventListener("click", (function (idx) {
+              return function () {
+                if (wonGame) return;
+                selected = idx;
+                msg.classList.remove("win");
+                if (givenFlags[idx]) msg.textContent = "That number was printed for you. Pick an empty square!";
+                pop(); render();
+              };
+            })(i));
+            boardEl.appendChild(b);
+            cellEls.push(b);
+          }
+          padEl.innerHTML = "";
+          for (var n = 1; n <= size; n++) {
+            var nb = document.createElement("button");
+            nb.type = "button"; nb.className = "num-btn"; nb.textContent = n;
+            nb.setAttribute("aria-label", "Put number " + n);
+            nb.addEventListener("click", (function (num) { return function () { place(num); }; })(n));
+            padEl.appendChild(nb);
+          }
+          var eb = document.createElement("button");
+          eb.type = "button"; eb.className = "num-btn erase"; eb.textContent = "Erase";
+          eb.addEventListener("click", function () { place(0); });
+          padEl.appendChild(eb);
+          msg.classList.remove("win");
+          msg.textContent = full ? "New Sudoku! The printed numbers are clues. Find an empty square to start." : "New Sudoku! The printed numbers are clues. Find an empty square to start.";
+          render();
+        }
+        $('[data-a="new"]', panel).addEventListener("click", function () { newPuzzle(); pop(); });
+        $('[data-a="hint"]', panel).addEventListener("click", function () {
+          if (wonGame) return;
+          var empty = [];
+          userVals.forEach(function (v, idx) { if (v !== solution[idx]) empty.push(idx); });
+          if (!empty.length) return;
+          var idx = empty[Math.floor(Math.random() * empty.length)];
+          userVals[idx] = solution[idx];
+          hintedFlags[idx] = true;
+          selected = idx;
+          pop();
+          msg.classList.remove("win");
+          msg.textContent = "Hint! That square is a " + solution[idx] + ". Look at its row, column and box to see why.";
+          render();
+          if (checkWin()) { wonGame = true; msg.classList.add("win"); msg.textContent = "Sudoku solved! You finished the whole puzzle!"; celebrate(girl); }
+        });
+        $('[data-a="check"]', panel).addEventListener("click", function () {
+          if (wonGame) return;
+          var left = leftCount();
+          msg.classList.remove("win");
+          msg.textContent = left === 0
+            ? "Every square is filled. Press a square to double-check it!"
+            : "No wrong numbers on your board so far! " + left + (left === 1 ? " square" : " squares") + " left to fill.";
+          pop();
+        });
+        newPuzzle();
+        return panel;
+      }
+
+      /* ================================================================
+         WORD SEARCH — Kathryn: 10 × 10, across / down / diagonal /
+         backwards. Sarah: 7 × 7, across and down only.
+         Play: tap the first letter of a word, then tap its last letter.
+         ================================================================ */
+      var SARAH_WORD_POOL = ["CAT", "DOG", "PIG", "COW", "BEE", "FOX", "HEN", "ANT", "SUN", "EGG", "BUS", "CAKE", "FISH", "BIRD", "BEAR", "FROG", "STAR", "MOON", "BALL", "BOOK"];
+      var KATHRYN_WORD_POOL = ["ELEPHANT", "GIRAFFE", "DOLPHIN", "PENGUIN", "RAINBOW", "CASTLE", "DRAGON", "PLANET", "ROCKET", "JUNGLE", "OCEAN", "TIGER", "MONKEY", "PUZZLE", "GARDEN", "BRIDGE", "TURTLE", "BANANA", "ORANGE", "SCHOOL"];
+
+      function createWordSearchGame(girl, gridSize, wordCount, hard) {
+        var panel = panelShell(
+          "#43c465",
+          hard ? gridSize + " × " + gridSize + " · sneaky directions" : gridSize + " × " + gridSize + " · across & down",
+          "Word Search",
+          hard
+            ? "Find all the hidden words in the letter grid! Words can go <b>across, down, diagonal, and even backwards</b>. Tap the <b>first letter</b> of a word, then tap its <b>last letter</b>."
+            : "Find all the hidden words in the letter grid! Words go <b>across</b> (left to right) or <b>down</b> (top to bottom). Tap the <b>first letter</b> of a word, then tap its <b>last letter</b>."
+        );
+        panel.setAttribute("aria-label", "Word search game");
+        panel.insertAdjacentHTML("beforeend",
+          '<div class="stats">' +
+          '<span class="stat">Words found: <b data-s="found">0</b> / <b data-s="total"></b></span></div>' +
+          '<div class="ws-board cols-' + gridSize + '"></div>' +
+          '<div class="ws-words"></div>' +
+          '<p class="ws-help">Tap the first letter, then the last letter of a word.</p>' +
+          '<p class="message" role="status"></p>' +
+          '<div class="controls">' +
+          '<button class="btn teal" data-a="new">New word search</button>' +
+          '<button class="btn ghost" data-a="hint">Hint: show a first letter</button></div>');
+
+        var boardEl = $(".ws-board", panel);
+        var wordsEl = $(".ws-words", panel);
+        var msg = $(".message", panel);
+        var foundEl = $('[data-s="found"]', panel);
+        var totalEl = $('[data-s="total"]', panel);
+        var pool = hard ? KATHRYN_WORD_POOL : SARAH_WORD_POOL;
+        var dirs = hard
+          ? [[0, 1], [1, 0], [1, 1], [1, -1], [0, -1], [-1, 0], [-1, 1], [-1, -1]]
+          : [[0, 1], [1, 0]];
+        var ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+        var letters, placements, words, foundWords, foundCells, selStart, wonGame, cellEls, chipEls;
+
+        function shuffledCopy(arr) {
+          var a = arr.slice();
+          for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+          return a;
+        }
+        function generate() {
+          var chosen = shuffledCopy(pool).slice(0, wordCount + 3);
+          var totalCells = gridSize * gridSize;
+          var grid = []; for (var i = 0; i < totalCells; i++) grid.push(null);
+          var placed = {};
+          var placedWords = [];
+          chosen.forEach(function (word) {
+            if (placedWords.length >= wordCount) return;
+            for (var attempt = 0; attempt < 120; attempt++) {
+              var d = dirs[Math.floor(Math.random() * dirs.length)];
+              var sr = Math.floor(Math.random() * gridSize), sc = Math.floor(Math.random() * gridSize);
+              var er = sr + d[0] * (word.length - 1), ec = sc + d[1] * (word.length - 1);
+              if (er < 0 || er >= gridSize || ec < 0 || ec >= gridSize) continue;
+              var ok = true, cells = [];
+              for (var k = 0; k < word.length; k++) {
+                var idx = (sr + d[0] * k) * gridSize + (sc + d[1] * k);
+                cells.push(idx);
+                if (grid[idx] !== null && grid[idx] !== word[k]) { ok = false; break; }
+              }
+              if (!ok) continue;
+              cells.forEach(function (idx, k2) { grid[idx] = word[k2]; });
+              placed[word] = cells;
+              placedWords.push(word);
+              break;
+            }
+          });
+          for (var f = 0; f < totalCells; f++) if (grid[f] === null) grid[f] = ALPHABET[Math.floor(Math.random() * 26)];
+          return { grid: grid, placed: placed, words: placedWords };
+        }
+        function render() {
+          cellEls.forEach(function (el, idx) {
+            var cls = "wcell";
+            if (foundCells[idx] !== undefined) cls += " found-" + (foundCells[idx] % 8);
+            if (idx === selStart) cls += " start";
+            el.className = cls;
+          });
+          chipEls.forEach(function (chip, wi) {
+            chip.classList.toggle("found", !!foundWords[words[wi]]);
+          });
+          foundEl.textContent = Object.keys(foundWords).length;
+          totalEl.textContent = words.length;
+        }
+        function tapCell(idx) {
+          if (wonGame) return;
+          if (foundCells[idx] !== undefined && selStart === null) { /* still allow starting on a found letter: words can cross */ }
+          if (selStart === null) {
+            selStart = idx; pop();
+            msg.classList.remove("win");
+            msg.textContent = "First letter picked! Now tap the last letter of the word.";
+            render(); return;
+          }
+          if (idx === selStart) { selStart = null; msg.textContent = ""; render(); return; }
+          var sr = Math.floor(selStart / gridSize), sc = selStart % gridSize;
+          var er = Math.floor(idx / gridSize), ec = idx % gridSize;
+          var dr = er - sr, dc = ec - sc;
+          var start = selStart;
+          selStart = null;
+          var straight = (dr === 0 && dc !== 0) || (dc === 0 && dr !== 0) || (Math.abs(dr) === Math.abs(dc) && dr !== 0);
+          if (!straight) {
+            nope();
+            msg.classList.remove("win");
+            msg.textContent = "Words go in a straight line. Tap a first letter and try again!";
+            render(); return;
+          }
+          var len = Math.max(Math.abs(dr), Math.abs(dc)) + 1;
+          var stepR = dr === 0 ? 0 : dr / Math.abs(dr), stepC = dc === 0 ? 0 : dc / Math.abs(dc);
+          var cells = [], str = "";
+          for (var k = 0; k < len; k++) {
+            var cidx = (sr + stepR * k) * gridSize + (sc + stepC * k);
+            cells.push(cidx); str += letters[cidx];
+          }
+          var rev = str.split("").reverse().join("");
+          var match = null;
+          words.forEach(function (w) { if (!foundWords[w] && (w === str || w === rev)) match = w; });
+          if (!match) {
+            nope();
+            msg.classList.remove("win");
+            msg.textContent = "\u201C" + str + "\u201D isn't one of the hidden words. Keep hunting!";
+            render(); return;
+          }
+          var colorIdx = words.indexOf(match);
+          cells.forEach(function (cidx) { foundCells[cidx] = colorIdx; });
+          foundWords[match] = true;
+          tone(760, 0.12, 0.02);
+          var leftWords = words.length - Object.keys(foundWords).length;
+          if (leftWords === 0) {
+            wonGame = true;
+            msg.classList.add("win");
+            msg.textContent = "You found ALL " + words.length + " words! Word search champion!";
+            render();
+            celebrate(girl);
+          } else {
+            msg.classList.remove("win");
+            msg.textContent = "You found " + match + "! " + leftWords + (leftWords === 1 ? " word" : " words") + " left to find.";
+            render();
+          }
+        }
+        function newPuzzle() {
+          var g = generate();
+          letters = g.grid; placements = g.placed; words = g.words;
+          foundWords = {}; foundCells = {}; selStart = null; wonGame = false;
+          boardEl.innerHTML = ""; cellEls = [];
+          letters.forEach(function (ch, idx) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "wcell"; b.textContent = ch;
+            b.setAttribute("aria-label", "Letter " + ch);
+            b.addEventListener("click", (function (i2) { return function () { tapCell(i2); }; })(idx));
+            boardEl.appendChild(b); cellEls.push(b);
+          });
+          wordsEl.innerHTML = ""; chipEls = [];
+          words.forEach(function (w) {
+            var chip = document.createElement("span");
+            chip.className = "ws-word"; chip.textContent = w;
+            wordsEl.appendChild(chip); chipEls.push(chip);
+          });
+          msg.classList.remove("win");
+          msg.textContent = "New word search! " + words.length + " words are hiding. Can you find them all?";
+          render();
+        }
+        $('[data-a="new"]', panel).addEventListener("click", function () { newPuzzle(); pop(); });
+        $('[data-a="hint"]', panel).addEventListener("click", function () {
+          if (wonGame) return;
+          var remaining = words.filter(function (w) { return !foundWords[w]; });
+          if (!remaining.length) return;
+          var w = remaining[Math.floor(Math.random() * remaining.length)];
+          var firstIdx = placements[w][0];
+          selStart = null; render();
+          cellEls[firstIdx].classList.add("ws-hint");
+          msg.classList.remove("win");
+          msg.textContent = "Hint: " + w + " starts at the glowing letter!";
+          pop();
+          setTimeout(function () { cellEls[firstIdx].classList.remove("ws-hint"); }, 1800);
+        });
+        newPuzzle();
+        return panel;
+      }
+
       /* ---------- Build both girls' game sets ---------- */
       buildSection("kathryn", [
         { key: "pegs", label: "Peg Jump", panel: createPegGame("kathryn", 5) },
         { key: "slider", label: "Slider", panel: createSliderGame("kathryn", 4) },
         { key: "hanoi", label: "Tower", panel: createHanoiGame("kathryn", [4, 5], 4) },
-        { key: "memory", label: "Memory", panel: createMemoryGame("kathryn", 8) }
+        { key: "memory", label: "Memory", panel: createMemoryGame("kathryn", 8) },
+        { key: "sudoku", label: "Sudoku", panel: createSudokuGame("kathryn", 9, 34) },
+        { key: "wordsearch", label: "Word Search", panel: createWordSearchGame("kathryn", 10, 8, true) }
       ]);
       buildSection("sarah", [
         { key: "pegs", label: "Peg Jump", panel: createPegGame("sarah", 4) },
         { key: "slider", label: "Slider", panel: createSliderGame("sarah", 3) },
         { key: "hanoi", label: "Tower", panel: createHanoiGame("sarah", [3, 4], 3) },
-        { key: "memory", label: "Memory", panel: createMemoryGame("sarah", 6) }
+        { key: "memory", label: "Memory", panel: createMemoryGame("sarah", 6) },
+        { key: "sudoku", label: "Sudoku", panel: createSudokuGame("sarah", 4, 7) },
+        { key: "wordsearch", label: "Word Search", panel: createWordSearchGame("sarah", 7, 5, false) }
       ]);
     </script>
   </body>
