@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" type="image/png" href="icon-180.png" />
-    <link rel="apple-touch-icon" href="icon-180.png" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Puzzle Games" />
+    <link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Puzzle Games">
     <title>Puzzle Games</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -134,6 +134,9 @@
       .pick[data-game="memory"] { --pick-color: var(--pink); }
       .pick[data-game="sudoku"] { --pick-color: var(--sun-dark); }
       .pick[data-game="wordsearch"] { --pick-color: var(--green); }
+      .pick[data-game="wordpop"] { --pick-color: #ff922b; }
+      .pick[data-game="buildword"] { --pick-color: #4dabf7; }
+      .pick[data-game="sentence"] { --pick-color: #e64980; }
       @media (max-width: 420px) {
         .pick { font-size: .78rem; min-height: 68px; }
         .pick svg { width: 26px; height: 26px; }
@@ -405,6 +408,65 @@
       .ws-word.found { text-decoration: line-through; opacity: .55; background: var(--card-soft); }
       .ws-help { text-align: center; color: var(--ink-soft); font-weight: 800; font-size: .88rem; margin: 10px auto 0; }
 
+      /* ---------- Reading games (Sarah) ---------- */
+      .btn.sun { background: var(--sun); color: #263069; box-shadow: 0 4px 0 var(--sun-dark), var(--shadow-sm); }
+      .btn.sun:active { box-shadow: 0 1px 0 var(--sun-dark); }
+      .read-stage { text-align: center; margin-top: 8px; }
+      .read-target-label { font-weight: 900; color: var(--ink-soft); font-size: .95rem; margin: 0; }
+      .read-target { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: clamp(2.7rem, 13vw, 3.7rem); line-height: 1.1; margin: 2px 0 10px; }
+      .word-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px auto 0; max-width: 430px; }
+      .word-card {
+        border: 3px solid var(--line); background: var(--card-soft); color: var(--ink);
+        border-radius: 18px; min-height: 76px; padding: 8px 6px; cursor: pointer;
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.65rem; line-height: 1.1;
+        box-shadow: var(--shadow-sm);
+      }
+      .word-card:active { transform: scale(.96); }
+      .word-card.right { background: #c8f4dc; border-color: var(--green); color: #14532d; }
+      .word-card.wrong { opacity: .38; }
+      @media (prefers-color-scheme: dark) { .word-card.right { background: #1e4630; color: #fff; } }
+      .build-emoji { font-size: 4.3rem; line-height: 1.15; }
+      .build-clue { font-weight: 900; font-size: 1.12rem; margin: 2px auto 0; max-width: 40ch; }
+      .letter-boxes { display: flex; gap: 8px; justify-content: center; margin: 16px 0 2px; flex-wrap: wrap; }
+      .lbox {
+        width: 54px; height: 62px; border-radius: 14px; border: 3px dashed var(--line);
+        background: var(--card-soft); color: var(--ink); display: grid; place-items: center;
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.85rem; line-height: 1;
+        cursor: pointer; padding: 0; min-height: 0;
+      }
+      .lbox.filled { border-style: solid; border-color: var(--teal); background: var(--card); }
+      .lbox.next { border-color: var(--sun-dark); border-style: solid; }
+      .letter-boxes.shake { animation: shake .3s ease; }
+      .letter-tiles { display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+      .ltile {
+        width: 54px; height: 58px; border: none; border-radius: 14px; cursor: pointer;
+        background: var(--purple); color: #fff; box-shadow: 0 4px 0 var(--purple-dark), var(--shadow-sm);
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.7rem; line-height: 1; padding: 0;
+      }
+      .ltile:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--purple-dark); }
+      .ltile.used { visibility: hidden; }
+      .sentence-text {
+        font-family: "Fredoka", sans-serif; font-weight: 600;
+        font-size: clamp(1.5rem, 7vw, 2.05rem); line-height: 1.4;
+        margin: 16px auto 2px; max-width: 32ch; text-align: center;
+      }
+      .sentence-blank {
+        display: inline-block; min-width: 3.1em; padding: 0 .12em;
+        border-bottom: 4px solid var(--sun-dark); color: var(--teal-dark);
+      }
+      @media (prefers-color-scheme: dark) { .sentence-blank { color: #4be3d2; } }
+      .choice-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+      .choice-btn {
+        border: 3px solid var(--line); background: var(--card-soft); color: var(--ink);
+        border-radius: 18px; min-height: 66px; padding: 8px 26px; cursor: pointer;
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1.1;
+        box-shadow: var(--shadow-sm);
+      }
+      .choice-btn:active { transform: scale(.96); }
+      .choice-btn.right { background: #c8f4dc; border-color: var(--green); color: #14532d; }
+      .choice-btn.wrong { opacity: .38; }
+      @media (prefers-color-scheme: dark) { .choice-btn.right { background: #1e4630; color: #fff; } }
+
       /* ---------- Confetti & footer ---------- */
       #confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
       .confetto {
@@ -417,6 +479,7 @@
 
       @media (prefers-reduced-motion: reduce) {
         .rod-zone.shake { animation: none; }
+        .letter-boxes.shake { animation: none; }
         .mcard-inner { transition: none; }
         .confetto { display: none; }
       }
@@ -462,7 +525,7 @@
       </section>
 
       <section class="girl-panel" id="girl-sarah" role="tabpanel" aria-label="Sarah's puzzles" hidden>
-        <p class="girl-intro">Sarah's puzzles are smaller boards with the same real thinking: a 10-hole peg triangle, a 3 × 3 slider, a 3-ring tower, a 12-card memory game, a 4 × 4 Sudoku, and a word search that reads across and down.</p>
+        <p class="girl-intro">Sarah's puzzles are smaller boards with the same real thinking: a 10-hole peg triangle, a 3 × 3 slider, a 3-ring tower, a 12-card memory game, a 4 × 4 Sudoku, and a word search that reads across and down. Plus three reading games built from her class word list: Word Pop, Build a Word, and Read the Sentence.</p>
         <nav class="picker" data-picker aria-label="Sarah's games"></nav>
         <div data-games></div>
       </section>
@@ -497,6 +560,17 @@
       function thock() { tone(300, 0.09, 0, "square"); }
       function nope() { tone(170, 0.14, 0, "sawtooth"); }
       function winSound() { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.22, i * 0.11); }); }
+
+      /* ---------- Speech (reading games) ---------- */
+      function speak(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.rate = 0.88; u.pitch = 1.05; u.lang = "en-US";
+          window.speechSynthesis.speak(u);
+        } catch (e) { /* speech is a bonus, never a blocker */ }
+      }
 
       var soundBtn = $("#soundBtn");
       soundBtn.addEventListener("click", function () {
@@ -553,7 +627,10 @@
         hanoi: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="22.5" y="4" width="3" height="34" rx="1.5" fill="#a96f35"/><rect x="12" y="29" width="24" height="7" rx="3.5" fill="#7c5cff"/><rect x="15.5" y="21" width="17" height="7" rx="3.5" fill="#ff6b6b"/><rect x="18.5" y="13" width="11" height="7" rx="3.5" fill="#ffb703"/><rect x="4" y="38" width="40" height="5" rx="2.5" fill="#a96f35"/></svg>',
         memory: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="17" height="24" rx="4" fill="#7c5cff" transform="rotate(-8 13 19)"/><rect x="26" y="7" width="17" height="24" rx="4" fill="#f15bb5" transform="rotate(8 34 19)"/><path d="M34 14l1.3 2.7 3 .4-2.2 2.1.6 3-2.7-1.5-2.7 1.5.6-3-2.2-2.1 3-.4z" fill="#fff"/></svg>',
         sudoku: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="5" fill="#fff" stroke="#263069" stroke-width="2.5"/><path d="M17.7 5v38M30.3 5v38M5 17.7h38M5 30.3h38" stroke="#263069" stroke-width="2"/><path d="M5 11.3h38M5 24h38M5 36.7h38M11.3 5v38M24 5v38M36.7 5v38" stroke="#d7def5" stroke-width="1.2"/><text x="11" y="15.5" font-size="9" font-weight="700" text-anchor="middle" fill="#e79b00">3</text><text x="24" y="28" font-size="9" font-weight="700" text-anchor="middle" fill="#7c5cff">7</text><text x="37" y="40.5" font-size="9" font-weight="700" text-anchor="middle" fill="#0db5a6">9</text><text x="37" y="15.5" font-size="9" font-weight="700" text-anchor="middle" fill="#ff6b6b">1</text></svg>',
-        wordsearch: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="6" fill="#43c465"/><text x="11" y="17" font-size="10" font-weight="800" fill="#fff">A</text><text x="21" y="17" font-size="10" font-weight="800" fill="#fff">B</text><text x="11" y="29" font-size="10" font-weight="800" fill="#fff">C</text><text x="21" y="29" font-size="10" font-weight="800" fill="#ffe066">A</text><circle cx="32" cy="30" r="7" fill="none" stroke="#263069" stroke-width="3.5"/><line x1="37" y1="35" x2="44" y2="42" stroke="#263069" stroke-width="4" stroke-linecap="round"/></svg>'
+        wordsearch: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="6" fill="#43c465"/><text x="11" y="17" font-size="10" font-weight="800" fill="#fff">A</text><text x="21" y="17" font-size="10" font-weight="800" fill="#fff">B</text><text x="11" y="29" font-size="10" font-weight="800" fill="#fff">C</text><text x="21" y="29" font-size="10" font-weight="800" fill="#ffe066">A</text><circle cx="32" cy="30" r="7" fill="none" stroke="#263069" stroke-width="3.5"/><line x1="37" y1="35" x2="44" y2="42" stroke="#263069" stroke-width="4" stroke-linecap="round"/></svg>',
+        wordpop: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="5" width="40" height="27" rx="9" fill="#ff922b"/><path d="M15 32l-2.5 11L25 32z" fill="#ff922b"/><text x="24" y="24" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">the</text></svg>',
+        buildword: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="15" width="19" height="19" rx="4" fill="#4dabf7"/><rect x="25" y="6" width="19" height="19" rx="4" fill="#ffb703"/><rect x="16" y="27" width="19" height="19" rx="4" fill="#43c465"/><text x="12.5" y="29.5" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">C</text><text x="34.5" y="20.5" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">A</text><text x="25.5" y="41.5" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">T</text></svg>',
+        sentence: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="6" width="38" height="36" rx="6" fill="#e64980"/><path d="M12 16h24M12 24h24M12 32h13" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>'
       };
 
       function buildSection(girl, games) {
@@ -1547,6 +1624,486 @@
         return panel;
       }
 
+      /* ================================================================
+         READING GAMES (Sarah only) — built from Mrs. Bothe's
+         Kindergarten News: the class high-frequency word bank and the
+         phonics order (short vowels, then ck, sh, th digraphs).
+         ================================================================ */
+      function shuffleArr(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+        return a;
+      }
+
+      /* ---------- GAME 1: WORD POP ----------
+         The 28-word bank, in the order the class learned it. Recent
+         words (are, she, we, with, goes, says) weigh more, and the
+         newest pair, they / their, weighs most of all. */
+      var WORD_BANK = [
+        { w: "the", wt: 1 }, { w: "a", wt: 1 }, { w: "I", wt: 1 }, { w: "and", wt: 1 },
+        { w: "if", wt: 1 }, { w: "in", wt: 1 }, { w: "is", wt: 1 }, { w: "as", wt: 1 },
+        { w: "said", wt: 2 }, { w: "to", wt: 1 }, { w: "do", wt: 1 }, { w: "like", wt: 2 },
+        { w: "of", wt: 1 }, { w: "see", wt: 2 }, { w: "he", wt: 2 }, { w: "me", wt: 1 },
+        { w: "be", wt: 1 }, { w: "you", wt: 2 }, { w: "what", wt: 2 }, { w: "have", wt: 2 },
+        { w: "with", wt: 3 }, { w: "goes", wt: 3 }, { w: "says", wt: 3 }, { w: "are", wt: 3 },
+        { w: "she", wt: 3 }, { w: "we", wt: 3 }, { w: "they", wt: 6 }, { w: "their", wt: 6 }
+      ];
+
+      function createWordPopGame(girl) {
+        var panel = panelShell(
+          "#ff922b",
+          "Reading · class word list",
+          "Word Pop",
+          "Listen to the word and look at the big letters, then tap the card that says the <b>same word</b>. Ten words in a round. Watch out: <b>they</b> and <b>their</b> look a lot alike!"
+        );
+        panel.setAttribute("aria-label", "Word Pop reading game");
+        panel.insertAdjacentHTML("beforeend",
+          '<div class="stats">' +
+          '<span class="stat">Word: <b data-s="round">1</b> / 10</span>' +
+          '<span class="stat">Right: <b data-s="right">0</b></span></div>' +
+          '<div class="read-stage"><p class="read-target-label">Find this word:</p>' +
+          '<div class="read-target" data-s="target"></div>' +
+          '<button class="btn sun" data-a="listen">Hear the word</button></div>' +
+          '<div class="word-cards"></div>' +
+          '<p class="message" role="status"></p>' +
+          '<div class="controls"><button class="btn coral" data-a="new">New round</button></div>');
+
+        var targetEl = $('[data-s="target"]', panel);
+        var roundEl = $('[data-s="round"]', panel);
+        var rightEl = $('[data-s="right"]', panel);
+        var cardsEl = $(".word-cards", panel);
+        var msg = $(".message", panel);
+
+        var roundWords, qi, right, target, lock, done;
+        function pickTargets() {
+          var pool = WORD_BANK.slice(), out = [];
+          while (out.length < 10 && pool.length) {
+            var totalWt = 0;
+            pool.forEach(function (e) { totalWt += e.wt; });
+            var roll = Math.random() * totalWt, acc = 0, idx = 0;
+            for (var i = 0; i < pool.length; i++) { acc += pool[i].wt; if (roll < acc) { idx = i; break; } }
+            out.push(pool[idx].w);
+            pool.splice(idx, 1);
+          }
+          return out;
+        }
+        function nextQuestion() {
+          target = roundWords[qi];
+          lock = false;
+          roundEl.textContent = qi + 1;
+          targetEl.textContent = target;
+          var distract = [];
+          if ((target === "they" || target === "their") && Math.random() < 0.75) {
+            distract.push(target === "they" ? "their" : "they");
+          }
+          var others = shuffleArr(WORD_BANK.map(function (e) { return e.w; })
+            .filter(function (w) { return w !== target && distract.indexOf(w) === -1; }));
+          while (distract.length < 3 && others.length) distract.push(others.pop());
+          var cards = shuffleArr([target].concat(distract));
+          cardsEl.innerHTML = "";
+          cards.forEach(function (w) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "word-card"; b.textContent = w;
+            b.setAttribute("aria-label", "Word card: " + w);
+            b.addEventListener("click", function () { tapCard(b, w); });
+            cardsEl.appendChild(b);
+          });
+          speak(target);
+        }
+        function tapCard(btn, w) {
+          if (lock || done || btn.classList.contains("wrong")) return;
+          if (w !== target) {
+            btn.classList.add("wrong");
+            nope();
+            msg.classList.remove("win");
+            msg.textContent = "That card says \u201C" + w + "\u201D. Listen again, then find \u201C" + target + "\u201D!";
+            speak(target);
+            return;
+          }
+          btn.classList.add("right");
+          lock = true;
+          right++;
+          rightEl.textContent = right;
+          tone(760, 0.14, 0.02);
+          msg.classList.remove("win");
+          msg.textContent = "Yes! That says \u201C" + target + "\u201D!";
+          setTimeout(function () {
+            qi++;
+            if (qi >= roundWords.length) {
+              done = true;
+              msg.classList.add("win");
+              msg.textContent = "You found all 10 words, " + right + " on the first tap! Word Pop star!";
+              if (right < 10) msg.textContent = "Round finished! You found all 10 words. Word Pop star!";
+              celebrate(girl);
+            } else {
+              msg.textContent = "";
+              nextQuestion();
+            }
+          }, 950);
+        }
+        function newRound() {
+          roundWords = pickTargets();
+          qi = 0; right = 0; done = false;
+          rightEl.textContent = "0";
+          msg.classList.remove("win");
+          msg.textContent = "New round! Listen for the first word.";
+          nextQuestion();
+        }
+        $('[data-a="listen"]', panel).addEventListener("click", function () { if (!done) speak(target); });
+        $('[data-a="new"]', panel).addEventListener("click", function () { newRound(); pop(); });
+        newRound();
+        return panel;
+      }
+
+      /* ---------- GAME 2: BUILD A WORD ----------
+         Levels follow the class phonics order: short a and i, then
+         short o, u, e, then ck words, then sh words, then voiced th
+         words as the stretch level. A set is up to 5 words. */
+      var BUILD_LEVELS = [
+        { label: "Short a & i", words: [
+          { w: "cat", e: "\uD83D\uDC31", c: "A pet that says meow" },
+          { w: "hat", e: "\uD83C\uDFA9", c: "You wear it on your head" },
+          { w: "map", e: "\uD83D\uDDFA\uFE0F", c: "It shows you where to go" },
+          { w: "ant", e: "\uD83D\uDC1C", c: "A tiny bug" },
+          { w: "bat", e: "\uD83E\uDD87", c: "It flies at night" },
+          { w: "pig", e: "\uD83D\uDC37", c: "It says oink" },
+          { w: "pin", e: "\uD83D\uDCCC", c: "It sticks into a board" },
+          { w: "six", e: "6\uFE0F\u20E3", c: "Count: 1, 2, 3, 4, 5, then..." },
+          { w: "zip", e: "\uD83E\uDD10", c: "Pull it up to close a jacket" },
+          { w: "fin", e: "\uD83E\uDD88", c: "It sticks up on top of a shark" }
+        ] },
+        { label: "Short o, u & e", words: [
+          { w: "dog", e: "\uD83D\uDC36", c: "A pet that says woof" },
+          { w: "fox", e: "\uD83E\uDD8A", c: "An orange animal with a bushy tail" },
+          { w: "mop", e: "\uD83E\uDDF9", c: "It cleans the floor" },
+          { w: "pot", e: "\uD83C\uDF72", c: "You cook soup in it" },
+          { w: "log", e: "\uD83E\uDEB5", c: "A big piece of a tree" },
+          { w: "sun", e: "\u2600\uFE0F", c: "It shines in the sky" },
+          { w: "bus", e: "\uD83D\uDE8C", c: "Kids ride it to school" },
+          { w: "cup", e: "\u2615", c: "You drink from it" },
+          { w: "bug", e: "\uD83D\uDC1B", c: "A tiny crawly animal" },
+          { w: "tub", e: "\uD83D\uDEC1", c: "You take a bath in it" },
+          { w: "egg", e: "\uD83E\uDD5A", c: "A hen lays it" },
+          { w: "hen", e: "\uD83D\uDC14", c: "A girl chicken" },
+          { w: "bed", e: "\uD83D\uDECf\uFE0F", c: "You sleep in it" },
+          { w: "web", e: "\uD83D\uDD78\uFE0F", c: "A spider makes it" },
+          { w: "jet", e: "\u2708\uFE0F", c: "It flies fast in the sky" },
+          { w: "ten", e: "\uD83D\uDD1F", c: "How many fingers do you have?" },
+          { w: "pen", e: "\uD83D\uDD8A\uFE0F", c: "You write with it" }
+        ] },
+        { label: "ck words", words: [
+          { w: "duck", e: "\uD83E\uDD86", c: "It says quack" },
+          { w: "sock", e: "\uD83E\uDDE6", c: "It goes on your foot, under your shoe" },
+          { w: "rock", e: "\uD83E\uDEA8", c: "A hard stone" },
+          { w: "lock", e: "\uD83D\uDD12", c: "It keeps a door shut" },
+          { w: "kick", e: "\u26BD", c: "Hit the ball with your foot" },
+          { w: "pack", e: "\uD83C\uDF92", c: "A bag you carry to school" },
+          { w: "sick", e: "\uD83E\uDD12", c: "How you feel when you have a cold" }
+        ] },
+        { label: "sh words", words: [
+          { w: "ship", e: "\uD83D\uDEA2", c: "A really big boat" },
+          { w: "fish", e: "\uD83D\uDC1F", c: "It swims in the water" },
+          { w: "shop", e: "\uD83C\uDFEA", c: "A store" },
+          { w: "wish", e: "\uD83C\uDF20", c: "Blow out the candles and make a..." },
+          { w: "shoe", e: "\uD83D\uDC5F", c: "It goes on your foot" },
+          { w: "shell", e: "\uD83D\uDC1A", c: "You find it at the beach" },
+          { w: "wash", e: "\uD83E\uDDFC", c: "Get your hands clean: ___ them" }
+        ] },
+        { label: "th words", words: [
+          { w: "this", e: "\uD83D\uDC49", c: "___ one, right here next to me" },
+          { w: "that", e: "\uD83D\uDC48", c: "___ one, way over there" },
+          { w: "them", e: "\uD83D\uDC65", c: "All of ___ are my friends" },
+          { w: "then", e: "\u23F0", c: "First lunch, ___ recess" }
+        ] }
+      ];
+
+      function createBuildWordGame(girl) {
+        var panel = panelShell(
+          "#4dabf7",
+          "Reading · phonics",
+          "Build a Word",
+          "Look at the picture clue, then tap the letter tiles to build the word. Tap a letter in a box to take it back. Use the levels to follow the sounds from class: short vowels first, then <b>ck</b>, <b>sh</b>, and <b>th</b> words."
+        );
+        panel.setAttribute("aria-label", "Build a Word reading game");
+        panel.insertAdjacentHTML("beforeend",
+          '<div class="stats">' +
+          '<span class="stat">Words built: <b data-s="built">0</b> / <b data-s="total"></b></span></div>' +
+          '<div class="seg-row"><span class="seg-label">Sounds:</span>' +
+          '<div class="seg" role="group" aria-label="Word sound level">' +
+          BUILD_LEVELS.map(function (lv, i) {
+            return '<button data-lv="' + i + '" aria-pressed="' + (i === 0) + '">' + lv.label + "</button>";
+          }).join("") + "</div></div>" +
+          '<div class="read-stage"><div class="build-emoji" data-s="emoji"></div>' +
+          '<p class="build-clue" data-s="clue"></p>' +
+          '<div class="letter-boxes"></div>' +
+          '<div class="letter-tiles"></div></div>' +
+          '<p class="message" role="status"></p>' +
+          '<div class="controls">' +
+          '<button class="btn teal" data-a="say">Hear the word</button>' +
+          '<button class="btn ghost" data-a="restart">Start the set over</button></div>');
+
+        var emojiEl = $('[data-s="emoji"]', panel);
+        var clueEl = $('[data-s="clue"]', panel);
+        var boxesEl = $(".letter-boxes", panel);
+        var tilesEl = $(".letter-tiles", panel);
+        var builtEl = $('[data-s="built"]', panel);
+        var totalEl = $('[data-s="total"]', panel);
+        var msg = $(".message", panel);
+
+        var levelIdx = 0, setWords, wi, built, current, placed, tileState, lock, done;
+        var EXTRA_LETTERS = "aeioumnprstlcbdg";
+
+        function startSet() {
+          var lv = BUILD_LEVELS[levelIdx];
+          setWords = shuffleArr(lv.words).slice(0, Math.min(5, lv.words.length));
+          wi = 0; built = 0; done = false;
+          totalEl.textContent = setWords.length;
+          builtEl.textContent = "0";
+          msg.classList.remove("win");
+          msg.textContent = "New set: " + lv.label + " words. Build each one!";
+          loadWord();
+        }
+        function loadWord() {
+          current = setWords[wi];
+          placed = [];
+          lock = false;
+          emojiEl.textContent = current.e;
+          clueEl.textContent = current.c;
+          boxesEl.innerHTML = "";
+          for (var i = 0; i < current.w.length; i++) {
+            var box = document.createElement("button");
+            box.type = "button"; box.className = "lbox";
+            box.setAttribute("aria-label", "Letter spot " + (i + 1));
+            box.addEventListener("click", (function (k) { return function () { tapBox(k); }; })(i));
+            boxesEl.appendChild(box);
+          }
+          var letters = current.w.split("");
+          var extras = 0;
+          while (extras < 2) {
+            var ch = EXTRA_LETTERS[Math.floor(Math.random() * EXTRA_LETTERS.length)];
+            letters.push(ch); extras++;
+          }
+          tileState = shuffleArr(letters).map(function (ch) { return { ch: ch, used: false, el: null }; });
+          tilesEl.innerHTML = "";
+          tileState.forEach(function (t, ti) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "ltile"; b.textContent = t.ch;
+            b.setAttribute("aria-label", "Letter " + t.ch);
+            b.addEventListener("click", function () { tapTile(ti); });
+            t.el = b;
+            tilesEl.appendChild(b);
+          });
+          renderBuild();
+          speak(current.w);
+        }
+        function renderBuild() {
+          var boxes = $$(".lbox", boxesEl);
+          boxes.forEach(function (box, k) {
+            var p = placed[k];
+            box.textContent = p ? tileState[p].ch : "";
+            box.classList.toggle("filled", !!p);
+            box.classList.toggle("next", !p && k === placed.length);
+          });
+          tileState.forEach(function (t) { t.el.classList.toggle("used", t.used); });
+        }
+        function tapTile(ti) {
+          if (lock || done) return;
+          var t = tileState[ti];
+          if (t.used || placed.length >= current.w.length) return;
+          t.used = true;
+          placed.push(ti);
+          pop();
+          renderBuild();
+          if (placed.length === current.w.length) checkBuild();
+        }
+        function tapBox(k) {
+          if (lock || done || k >= placed.length) return;
+          while (placed.length > k) { tileState[placed.pop()].used = false; }
+          pop();
+          renderBuild();
+        }
+        function checkBuild() {
+          var builtWord = placed.map(function (ti) { return tileState[ti].ch; }).join("");
+          if (builtWord === current.w) {
+            lock = true;
+            built++;
+            builtEl.textContent = built;
+            tone(760, 0.14, 0.02);
+            msg.classList.remove("win");
+            msg.textContent = "You built \u201C" + current.w + "\u201D! " + current.w.split("").join("-") + ", " + current.w + "!";
+            speak(current.w);
+            setTimeout(function () {
+              wi++;
+              if (wi >= setWords.length) {
+                done = true;
+                msg.classList.add("win");
+                msg.textContent = "Set finished! You built all " + setWords.length + " " + BUILD_LEVELS[levelIdx].label + " words. Star earned!";
+                celebrate(girl);
+              } else {
+                msg.textContent = "";
+                loadWord();
+              }
+            }, 1400);
+          } else {
+            lock = true;
+            nope();
+            boxesEl.classList.remove("shake"); void boxesEl.offsetWidth; boxesEl.classList.add("shake");
+            msg.classList.remove("win");
+            msg.textContent = "That spells \u201C" + builtWord + "\u201D. Listen to the word and try again!";
+            speak(current.w);
+            setTimeout(function () {
+              placed.forEach(function (ti) { tileState[ti].used = false; });
+              placed = [];
+              lock = false;
+              renderBuild();
+            }, 800);
+          }
+        }
+        $$("[data-lv]", panel).forEach(function (b) {
+          b.addEventListener("click", function () {
+            $$("[data-lv]", panel).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+            levelIdx = parseInt(b.getAttribute("data-lv"), 10);
+            startSet();
+            pop();
+          });
+        });
+        $('[data-a="say"]', panel).addEventListener("click", function () { if (!done) speak(current.w); });
+        $('[data-a="restart"]', panel).addEventListener("click", function () { startSet(); pop(); });
+        startSet();
+        return panel;
+      }
+
+      /* ---------- GAME 3: READ THE SENTENCE ----------
+         Sentences use only the 28 bank words plus simple CVC words.
+         Includes they / their contrast pairs. A set is 8 sentences. */
+      var SENTENCES = [
+        { b: "", a: "are my friends.", ans: "they", ch: ["they", "their", "the"] },
+        { b: "", a: "dog is big.", ans: "their", ch: ["their", "they", "the"] },
+        { b: "", a: "cat is in the box.", ans: "their", ch: ["their", "they", "she"] },
+        { b: "", a: "are in the tub.", ans: "they", ch: ["they", "their", "is"] },
+        { b: "", a: "are the best.", ans: "they", ch: ["they", "their", "the"] },
+        { b: "", a: "book is on the bed.", ans: "their", ch: ["their", "they", "the"] },
+        { b: "", a: "sun is hot.", ans: "the", ch: ["the", "they", "their"] },
+        { b: "I", a: "a big fish.", ans: "see", ch: ["see", "she", "said"] },
+        { b: "I", a: "my dog.", ans: "like", ch: ["like", "said", "see"] },
+        { b: "", a: "goes to the park.", ans: "she", ch: ["she", "they", "their"] },
+        { b: "", a: "have a big dog.", ans: "we", ch: ["we", "she", "their"] },
+        { b: "", a: "am happy.", ans: "I", ch: ["I", "is", "in"] },
+        { b: "The pig is", a: "the box.", ans: "in", ch: ["in", "is", "if"] },
+        { b: "", a: "you see the bird?", ans: "do", ch: ["do", "to", "of"] },
+        { b: "He", a: "hi to me.", ans: "said", ch: ["said", "see", "she"] },
+        { b: "You and I", a: "friends.", ans: "are", ch: ["are", "is", "as"] },
+        { b: "", a: "is my mom.", ans: "she", ch: ["she", "we", "they"] },
+        { b: "Can you go", a: "me?", ans: "with", ch: ["with", "what", "we"] },
+        { b: "", a: "is the sun?", ans: "what", ch: ["what", "with", "we"] },
+        { b: "He", a: "to school.", ans: "goes", ch: ["goes", "says", "see"] },
+        { b: "She", a: "the pig is fat.", ans: "says", ch: ["says", "goes", "is"] },
+        { b: "The cat", a: "fat.", ans: "is", ch: ["is", "in", "if"] },
+        { b: "Look at", a: "!", ans: "me", ch: ["me", "be", "he"] },
+        { b: "", a: "like to run.", ans: "we", ch: ["we", "is", "their"] }
+      ];
+
+      function createSentenceGame(girl) {
+        var panel = panelShell(
+          "#e64980",
+          "Reading · sentences",
+          "Read the Sentence",
+          "Read the sentence and tap the word that fits in the empty spot. When you find it, the game can read the whole sentence out loud. Careful with <b>they</b> and <b>their</b>: <i>they</i> are people, <i>their</i> dog belongs to them!"
+        );
+        panel.setAttribute("aria-label", "Read the Sentence reading game");
+        panel.insertAdjacentHTML("beforeend",
+          '<div class="stats">' +
+          '<span class="stat">Sentence: <b data-s="round">1</b> / 8</span>' +
+          '<span class="stat">Right: <b data-s="right">0</b></span></div>' +
+          '<p class="sentence-text"></p>' +
+          '<div class="choice-row"></div>' +
+          '<p class="message" role="status"></p>' +
+          '<div class="controls">' +
+          '<button class="btn sun" data-a="read" disabled>Read my sentence</button>' +
+          '<button class="btn coral" data-a="new">New set</button></div>');
+
+        var sentenceEl = $(".sentence-text", panel);
+        var choicesEl = $(".choice-row", panel);
+        var roundEl = $('[data-s="round"]', panel);
+        var rightEl = $('[data-s="right"]', panel);
+        var readBtn = $('[data-a="read"]', panel);
+        var msg = $(".message", panel);
+
+        var setList, si, right, cur, lock, done, fullSentence;
+        function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
+        function displayWord(w) { return cur.b === "" ? cap(w) : w; }
+        function renderSentence(filled) {
+          sentenceEl.innerHTML = "";
+          if (cur.b) sentenceEl.appendChild(document.createTextNode(cur.b + " "));
+          var blank = document.createElement("span");
+          blank.className = "sentence-blank";
+          blank.textContent = filled ? displayWord(cur.ans) : " ";
+          sentenceEl.appendChild(blank);
+          sentenceEl.appendChild(document.createTextNode(" " + cur.a));
+        }
+        function loadSentence() {
+          cur = setList[si];
+          lock = false;
+          fullSentence = "";
+          readBtn.disabled = true;
+          roundEl.textContent = si + 1;
+          renderSentence(false);
+          choicesEl.innerHTML = "";
+          shuffleArr(cur.ch).forEach(function (w) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "choice-btn"; b.textContent = displayWord(w);
+            b.setAttribute("aria-label", "Word choice: " + w);
+            b.addEventListener("click", function () { tapChoice(b, w); });
+            choicesEl.appendChild(b);
+          });
+        }
+        function tapChoice(btn, w) {
+          if (lock || done || btn.classList.contains("wrong")) return;
+          if (w !== cur.ans) {
+            btn.classList.add("wrong");
+            nope();
+            msg.classList.remove("win");
+            msg.textContent = "\u201C" + displayWord(w) + "\u201D doesn't fit there. Read the sentence again and try another word!";
+            return;
+          }
+          btn.classList.add("right");
+          lock = true;
+          right++;
+          rightEl.textContent = right;
+          tone(760, 0.14, 0.02);
+          renderSentence(true);
+          fullSentence = (cur.b ? cur.b + " " : "") + displayWord(cur.ans) + " " + cur.a;
+          readBtn.disabled = false;
+          msg.classList.remove("win");
+          msg.textContent = "That's it! Tap \u201CRead my sentence\u201D to hear it.";
+          speak(fullSentence);
+          setTimeout(function () {
+            si++;
+            if (si >= setList.length) {
+              done = true;
+              msg.classList.add("win");
+              msg.textContent = "Set finished! You read all " + setList.length + " sentences. Reading star!";
+              celebrate(girl);
+            } else {
+              msg.textContent = "";
+              loadSentence();
+            }
+          }, 2100);
+        }
+        function newSet() {
+          setList = shuffleArr(SENTENCES).slice(0, 8);
+          si = 0; right = 0; done = false;
+          rightEl.textContent = "0";
+          msg.classList.remove("win");
+          msg.textContent = "New set! Read each sentence and find the missing word.";
+          loadSentence();
+        }
+        readBtn.addEventListener("click", function () { if (fullSentence) speak(fullSentence); });
+        $('[data-a="new"]', panel).addEventListener("click", function () { newSet(); pop(); });
+        newSet();
+        return panel;
+      }
+
       /* ---------- Build both girls' game sets ---------- */
       buildSection("kathryn", [
         { key: "pegs", label: "Peg Jump", panel: createPegGame("kathryn", 5) },
@@ -1562,7 +2119,10 @@
         { key: "hanoi", label: "Tower", panel: createHanoiGame("sarah", [3, 4], 3) },
         { key: "memory", label: "Memory", panel: createMemoryGame("sarah", 6) },
         { key: "sudoku", label: "Sudoku", panel: createSudokuGame("sarah", 4, 7) },
-        { key: "wordsearch", label: "Word Search", panel: createWordSearchGame("sarah", 7, 5, false) }
+        { key: "wordsearch", label: "Word Search", panel: createWordSearchGame("sarah", 7, 5, false) },
+        { key: "wordpop", label: "Word Pop", panel: createWordPopGame("sarah") },
+        { key: "buildword", label: "Build a Word", panel: createBuildWordGame("sarah") },
+        { key: "sentence", label: "Read It", panel: createSentenceGame("sarah") }
       ]);
     </script>
   </body>
