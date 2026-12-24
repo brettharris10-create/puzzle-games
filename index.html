@@ -444,6 +444,18 @@
       .read-stage { text-align: center; margin-top: 8px; }
       .read-target-label { font-weight: 900; color: var(--ink-soft); font-size: .95rem; margin: 0; }
       .read-target { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: clamp(2.7rem, 13vw, 3.7rem); line-height: 1.1; margin: 2px 0 10px; }
+      .hear-word-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+        border: none; cursor: pointer; border-radius: 999px;
+        min-height: 76px; padding: 16px 34px; margin-top: 10px;
+        background: var(--sun); color: #263069;
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.55rem; line-height: 1.1;
+        box-shadow: 0 6px 0 var(--sun-dark), var(--shadow-sm);
+        transition: transform .1s ease, box-shadow .1s ease;
+      }
+      .hear-word-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--sun-dark); }
+      .hear-word-btn svg { width: 36px; height: 36px; flex: none; }
+      .hear-word-hint { font-weight: 800; color: var(--ink-soft); font-size: .92rem; margin: 10px auto 0; max-width: 38ch; line-height: 1.4; }
       .word-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px auto 0; max-width: 430px; }
       .word-card {
         border: 3px solid var(--line); background: var(--card-soft); color: var(--ink);
@@ -823,7 +835,7 @@
         memory: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="17" height="24" rx="4" fill="#7c5cff" transform="rotate(-8 13 19)"/><rect x="26" y="7" width="17" height="24" rx="4" fill="#f15bb5" transform="rotate(8 34 19)"/><path d="M34 14l1.3 2.7 3 .4-2.2 2.1.6 3-2.7-1.5-2.7 1.5.6-3-2.2-2.1 3-.4z" fill="#fff"/></svg>',
         sudoku: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="5" fill="#fff" stroke="#263069" stroke-width="2.5"/><path d="M17.7 5v38M30.3 5v38M5 17.7h38M5 30.3h38" stroke="#263069" stroke-width="2"/><path d="M5 11.3h38M5 24h38M5 36.7h38M11.3 5v38M24 5v38M36.7 5v38" stroke="#d7def5" stroke-width="1.2"/><text x="11" y="15.5" font-size="9" font-weight="700" text-anchor="middle" fill="#e79b00">3</text><text x="24" y="28" font-size="9" font-weight="700" text-anchor="middle" fill="#7c5cff">7</text><text x="37" y="40.5" font-size="9" font-weight="700" text-anchor="middle" fill="#0db5a6">9</text><text x="37" y="15.5" font-size="9" font-weight="700" text-anchor="middle" fill="#ff6b6b">1</text></svg>',
         wordsearch: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="6" fill="#43c465"/><text x="11" y="17" font-size="10" font-weight="800" fill="#fff">A</text><text x="21" y="17" font-size="10" font-weight="800" fill="#fff">B</text><text x="11" y="29" font-size="10" font-weight="800" fill="#fff">C</text><text x="21" y="29" font-size="10" font-weight="800" fill="#ffe066">A</text><circle cx="32" cy="30" r="7" fill="none" stroke="#263069" stroke-width="3.5"/><line x1="37" y1="35" x2="44" y2="42" stroke="#263069" stroke-width="4" stroke-linecap="round"/></svg>',
-        wordpop: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="5" width="40" height="27" rx="9" fill="#ff922b"/><path d="M15 32l-2.5 11L25 32z" fill="#ff922b"/><text x="24" y="24" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">the</text></svg>',
+        wordpop: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="5" width="40" height="27" rx="9" fill="#ff922b"/><path d="M15 32l-2.5 11L25 32z" fill="#ff922b"/><path d="M20 13l-4 3.5h-3v5h3l4 3.5z" fill="#fff"/><path d="M27 15.5a5 5 0 0 1 0 7M30 13a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
         buildword: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="15" width="19" height="19" rx="4" fill="#4dabf7"/><rect x="25" y="6" width="19" height="19" rx="4" fill="#ffb703"/><rect x="16" y="27" width="19" height="19" rx="4" fill="#43c465"/><text x="12.5" y="29.5" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">C</text><text x="34.5" y="20.5" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">A</text><text x="25.5" y="41.5" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">T</text></svg>',
         sentence: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="6" width="38" height="36" rx="6" fill="#e64980"/><path d="M12 16h24M12 24h24M12 32h13" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>',
         mathquest: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="9" fill="#e8590c"/><text x="15" y="21" font-size="14" font-weight="800" text-anchor="middle" fill="#fff">×</text><text x="33" y="21" font-size="14" font-weight="800" text-anchor="middle" fill="#fff">÷</text><text x="15" y="39" font-size="13" font-weight="800" text-anchor="middle" fill="#ffe066">7</text><text x="33" y="39" font-size="13" font-weight="800" text-anchor="middle" fill="#fff">=</text></svg>'
@@ -1848,23 +1860,24 @@
       function createWordPopGame(girl) {
         var panel = panelShell(
           "#ff922b",
-          "Reading · class word list",
+          "Reading · listening game",
           "Word Pop",
-          "Listen to the word and look at the big letters, then tap the card that says the <b>same word</b>. Ten words in a round. Watch out: <b>they</b> and <b>their</b> look a lot alike!"
+          "Listen carefully! Tap the big <b>Hear the word</b> button to hear your word out loud, then tap the card below that says that word. Ten words in a round."
         );
         panel.setAttribute("aria-label", "Word Pop reading game");
         panel.insertAdjacentHTML("beforeend",
           '<div class="stats">' +
           '<span class="stat">Word: <b data-s="round">1</b> / 10</span>' +
           '<span class="stat">Right: <b data-s="right">0</b></span></div>' +
-          '<div class="read-stage"><p class="read-target-label">Find this word:</p>' +
-          '<div class="read-target" data-s="target"></div>' +
-          '<button class="btn sun" data-a="listen">Hear the word</button></div>' +
+          '<div class="read-stage"><p class="read-target-label">Listen for your word:</p>' +
+          '<button class="hear-word-btn" data-a="listen" aria-label="Hear the word">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 6a9 9 0 0 1 0 12"/></svg>' +
+          '<span>Hear the word</span></button>' +
+          '<p class="hear-word-hint">Tap it as many times as you need, then find that word below.</p></div>' +
           '<div class="word-cards"></div>' +
           '<p class="message" role="status"></p>' +
           '<div class="controls"><button class="btn coral" data-a="new">New round</button></div>');
 
-        var targetEl = $('[data-s="target"]', panel);
         var roundEl = $('[data-s="round"]', panel);
         var rightEl = $('[data-s="right"]', panel);
         var cardsEl = $(".word-cards", panel);
@@ -1887,7 +1900,6 @@
           target = roundWords[qi];
           lock = false;
           roundEl.textContent = qi + 1;
-          targetEl.textContent = target;
           var distract = [];
           if ((target === "they" || target === "their") && Math.random() < 0.75) {
             distract.push(target === "they" ? "their" : "they");
@@ -1912,7 +1924,7 @@
             btn.classList.add("wrong");
             nope();
             msg.classList.remove("win");
-            msg.textContent = "That card says \u201C" + w + "\u201D. Listen again, then find \u201C" + target + "\u201D!";
+            msg.textContent = "Not that one. Listen again, then try another card!";
             speak(target);
             return;
           }
@@ -1922,7 +1934,7 @@
           rightEl.textContent = right;
           tone(760, 0.14, 0.02);
           msg.classList.remove("win");
-          msg.textContent = "Yes! That says \u201C" + target + "\u201D!";
+          msg.textContent = "Yes! You found the word you heard!";
           setTimeout(function () {
             qi++;
             if (qi >= roundWords.length) {
